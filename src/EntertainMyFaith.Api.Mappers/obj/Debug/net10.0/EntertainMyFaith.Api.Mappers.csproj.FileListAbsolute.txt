@@ -1,0 +1,17 @@
+D:\dev\Code\Backend_Tasks\EntertainMyFaith\src\EntertainMyFaith.Api.Mappers\bin\Debug\net10.0\EntertainMyFaith.Api.Mappers.deps.json
+D:\dev\Code\Backend_Tasks\EntertainMyFaith\src\EntertainMyFaith.Api.Mappers\bin\Debug\net10.0\EntertainMyFaith.Api.Mappers.dll
+D:\dev\Code\Backend_Tasks\EntertainMyFaith\src\EntertainMyFaith.Api.Mappers\bin\Debug\net10.0\EntertainMyFaith.Api.Mappers.pdb
+D:\dev\Code\Backend_Tasks\EntertainMyFaith\src\EntertainMyFaith.Api.Mappers\bin\Debug\net10.0\EntertainMyFaith.Api.Contracts.dll
+D:\dev\Code\Backend_Tasks\EntertainMyFaith\src\EntertainMyFaith.Api.Mappers\bin\Debug\net10.0\EntertainMyFaith.Domain.dll
+D:\dev\Code\Backend_Tasks\EntertainMyFaith\src\EntertainMyFaith.Api.Mappers\bin\Debug\net10.0\EntertainMyFaith.Api.Contracts.pdb
+D:\dev\Code\Backend_Tasks\EntertainMyFaith\src\EntertainMyFaith.Api.Mappers\bin\Debug\net10.0\EntertainMyFaith.Domain.pdb
+D:\dev\Code\Backend_Tasks\EntertainMyFaith\src\EntertainMyFaith.Api.Mappers\obj\Debug\net10.0\EntertainMyFaith.Api.Mappers.csproj.AssemblyReference.cache
+D:\dev\Code\Backend_Tasks\EntertainMyFaith\src\EntertainMyFaith.Api.Mappers\obj\Debug\net10.0\EntertainMyFaith.Api.Mappers.GeneratedMSBuildEditorConfig.editorconfig
+D:\dev\Code\Backend_Tasks\EntertainMyFaith\src\EntertainMyFaith.Api.Mappers\obj\Debug\net10.0\EntertainMyFaith.Api.Mappers.AssemblyInfoInputs.cache
+D:\dev\Code\Backend_Tasks\EntertainMyFaith\src\EntertainMyFaith.Api.Mappers\obj\Debug\net10.0\EntertainMyFaith.Api.Mappers.AssemblyInfo.cs
+D:\dev\Code\Backend_Tasks\EntertainMyFaith\src\EntertainMyFaith.Api.Mappers\obj\Debug\net10.0\EntertainMyFaith.Api.Mappers.csproj.CoreCompileInputs.cache
+D:\dev\Code\Backend_Tasks\EntertainMyFaith\src\EntertainMyFaith.Api.Mappers\obj\Debug\net10.0\Entertai.BBA916DA.Up2Date
+D:\dev\Code\Backend_Tasks\EntertainMyFaith\src\EntertainMyFaith.Api.Mappers\obj\Debug\net10.0\EntertainMyFaith.Api.Mappers.dll
+D:\dev\Code\Backend_Tasks\EntertainMyFaith\src\EntertainMyFaith.Api.Mappers\obj\Debug\net10.0\refint\EntertainMyFaith.Api.Mappers.dll
+D:\dev\Code\Backend_Tasks\EntertainMyFaith\src\EntertainMyFaith.Api.Mappers\obj\Debug\net10.0\EntertainMyFaith.Api.Mappers.pdb
+D:\dev\Code\Backend_Tasks\EntertainMyFaith\src\EntertainMyFaith.Api.Mappers\obj\Debug\net10.0\ref\EntertainMyFaith.Api.Mappers.dll

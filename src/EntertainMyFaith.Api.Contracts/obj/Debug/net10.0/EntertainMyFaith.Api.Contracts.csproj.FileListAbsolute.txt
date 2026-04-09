@@ -1,0 +1,11 @@
+D:\dev\Code\Backend_Tasks\EntertainMyFaith\src\EntertainMyFaith.Api.Contracts\bin\Debug\net10.0\EntertainMyFaith.Api.Contracts.deps.json
+D:\dev\Code\Backend_Tasks\EntertainMyFaith\src\EntertainMyFaith.Api.Contracts\bin\Debug\net10.0\EntertainMyFaith.Api.Contracts.dll
+D:\dev\Code\Backend_Tasks\EntertainMyFaith\src\EntertainMyFaith.Api.Contracts\bin\Debug\net10.0\EntertainMyFaith.Api.Contracts.pdb
+D:\dev\Code\Backend_Tasks\EntertainMyFaith\src\EntertainMyFaith.Api.Contracts\obj\Debug\net10.0\EntertainMyFaith.Api.Contracts.GeneratedMSBuildEditorConfig.editorconfig
+D:\dev\Code\Backend_Tasks\EntertainMyFaith\src\EntertainMyFaith.Api.Contracts\obj\Debug\net10.0\EntertainMyFaith.Api.Contracts.AssemblyInfoInputs.cache
+D:\dev\Code\Backend_Tasks\EntertainMyFaith\src\EntertainMyFaith.Api.Contracts\obj\Debug\net10.0\EntertainMyFaith.Api.Contracts.AssemblyInfo.cs
+D:\dev\Code\Backend_Tasks\EntertainMyFaith\src\EntertainMyFaith.Api.Contracts\obj\Debug\net10.0\EntertainMyFaith.Api.Contracts.csproj.CoreCompileInputs.cache
+D:\dev\Code\Backend_Tasks\EntertainMyFaith\src\EntertainMyFaith.Api.Contracts\obj\Debug\net10.0\EntertainMyFaith.Api.Contracts.dll
+D:\dev\Code\Backend_Tasks\EntertainMyFaith\src\EntertainMyFaith.Api.Contracts\obj\Debug\net10.0\refint\EntertainMyFaith.Api.Contracts.dll
+D:\dev\Code\Backend_Tasks\EntertainMyFaith\src\EntertainMyFaith.Api.Contracts\obj\Debug\net10.0\EntertainMyFaith.Api.Contracts.pdb
+D:\dev\Code\Backend_Tasks\EntertainMyFaith\src\EntertainMyFaith.Api.Contracts\obj\Debug\net10.0\ref\EntertainMyFaith.Api.Contracts.dll

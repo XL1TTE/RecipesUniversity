@@ -1,0 +1,15 @@
+D:\dev\Code\Backend_Tasks\EntertainMyFaith\src\EntertainMyFaith.Persistence.Postgres\bin\Debug\net10.0\EntertainMyFaith.Persistence.Postgres.deps.json
+D:\dev\Code\Backend_Tasks\EntertainMyFaith\src\EntertainMyFaith.Persistence.Postgres\bin\Debug\net10.0\EntertainMyFaith.Persistence.Postgres.dll
+D:\dev\Code\Backend_Tasks\EntertainMyFaith\src\EntertainMyFaith.Persistence.Postgres\bin\Debug\net10.0\EntertainMyFaith.Persistence.Postgres.pdb
+D:\dev\Code\Backend_Tasks\EntertainMyFaith\src\EntertainMyFaith.Persistence.Postgres\bin\Debug\net10.0\EntertainMyFaith.Domain.dll
+D:\dev\Code\Backend_Tasks\EntertainMyFaith\src\EntertainMyFaith.Persistence.Postgres\bin\Debug\net10.0\EntertainMyFaith.Domain.pdb
+D:\dev\Code\Backend_Tasks\EntertainMyFaith\src\EntertainMyFaith.Persistence.Postgres\obj\Debug\net10.0\EntertainMyFaith.Persistence.Postgres.csproj.AssemblyReference.cache
+D:\dev\Code\Backend_Tasks\EntertainMyFaith\src\EntertainMyFaith.Persistence.Postgres\obj\Debug\net10.0\EntertainMyFaith.Persistence.Postgres.GeneratedMSBuildEditorConfig.editorconfig
+D:\dev\Code\Backend_Tasks\EntertainMyFaith\src\EntertainMyFaith.Persistence.Postgres\obj\Debug\net10.0\EntertainMyFaith.Persistence.Postgres.AssemblyInfoInputs.cache
+D:\dev\Code\Backend_Tasks\EntertainMyFaith\src\EntertainMyFaith.Persistence.Postgres\obj\Debug\net10.0\EntertainMyFaith.Persistence.Postgres.AssemblyInfo.cs
+D:\dev\Code\Backend_Tasks\EntertainMyFaith\src\EntertainMyFaith.Persistence.Postgres\obj\Debug\net10.0\EntertainMyFaith.Persistence.Postgres.csproj.CoreCompileInputs.cache
+D:\dev\Code\Backend_Tasks\EntertainMyFaith\src\EntertainMyFaith.Persistence.Postgres\obj\Debug\net10.0\Entertai.4806DC39.Up2Date
+D:\dev\Code\Backend_Tasks\EntertainMyFaith\src\EntertainMyFaith.Persistence.Postgres\obj\Debug\net10.0\EntertainMyFaith.Persistence.Postgres.dll
+D:\dev\Code\Backend_Tasks\EntertainMyFaith\src\EntertainMyFaith.Persistence.Postgres\obj\Debug\net10.0\refint\EntertainMyFaith.Persistence.Postgres.dll
+D:\dev\Code\Backend_Tasks\EntertainMyFaith\src\EntertainMyFaith.Persistence.Postgres\obj\Debug\net10.0\EntertainMyFaith.Persistence.Postgres.pdb
+D:\dev\Code\Backend_Tasks\EntertainMyFaith\src\EntertainMyFaith.Persistence.Postgres\obj\Debug\net10.0\ref\EntertainMyFaith.Persistence.Postgres.dll

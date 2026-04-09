@@ -1,0 +1,25 @@
+{
+  "version": 2,
+  "dgSpecHash": "UJVtI0ovYy0=",
+  "success": true,
+  "projectFilePath": "D:\\dev\\Code\\Backend_Tasks\\EntertainMyFaith\\src\\EntertainMyFaith.Api\\EntertainMyFaith.Api.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\zzzxl\\.nuget\\packages\\fluentvalidation\\12.0.0\\fluentvalidation.12.0.0.nupkg.sha512",
+    "C:\\Users\\zzzxl\\.nuget\\packages\\fluentvalidation.aspnetcore\\11.3.1\\fluentvalidation.aspnetcore.11.3.1.nupkg.sha512",
+    "C:\\Users\\zzzxl\\.nuget\\packages\\fluentvalidation.dependencyinjectionextensions\\11.11.0\\fluentvalidation.dependencyinjectionextensions.11.11.0.nupkg.sha512",
+    "C:\\Users\\zzzxl\\.nuget\\packages\\microelements.aspnetcore.openapi.fluentvalidation\\7.1.4\\microelements.aspnetcore.openapi.fluentvalidation.7.1.4.nupkg.sha512",
+    "C:\\Users\\zzzxl\\.nuget\\packages\\microelements.openapi.fluentvalidation\\7.1.4\\microelements.openapi.fluentvalidation.7.1.4.nupkg.sha512",
+    "C:\\Users\\zzzxl\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.5\\microsoft.aspnetcore.openapi.10.0.5.nupkg.sha512",
+    "C:\\Users\\zzzxl\\.nuget\\packages\\microsoft.entityframeworkcore\\10.0.4\\microsoft.entityframeworkcore.10.0.4.nupkg.sha512",
+    "C:\\Users\\zzzxl\\.nuget\\packages\\microsoft.entityframeworkcore.abstractions\\10.0.4\\microsoft.entityframeworkcore.abstractions.10.0.4.nupkg.sha512",
+    "C:\\Users\\zzzxl\\.nuget\\packages\\microsoft.entityframeworkcore.analyzers\\10.0.4\\microsoft.entityframeworkcore.analyzers.10.0.4.nupkg.sha512",
+    "C:\\Users\\zzzxl\\.nuget\\packages\\microsoft.entityframeworkcore.relational\\10.0.4\\microsoft.entityframeworkcore.relational.10.0.4.nupkg.sha512",
+    "C:\\Users\\zzzxl\\.nuget\\packages\\microsoft.openapi\\2.0.0\\microsoft.openapi.2.0.0.nupkg.sha512",
+    "C:\\Users\\zzzxl\\.nuget\\packages\\npgsql\\10.0.2\\npgsql.10.0.2.nupkg.sha512",
+    "C:\\Users\\zzzxl\\.nuget\\packages\\npgsql.entityframeworkcore.postgresql\\10.0.1\\npgsql.entityframeworkcore.postgresql.10.0.1.nupkg.sha512",
+    "C:\\Users\\zzzxl\\.nuget\\packages\\riok.mapperly\\4.3.1\\riok.mapperly.4.3.1.nupkg.sha512",
+    "C:\\Users\\zzzxl\\.nuget\\packages\\scalar.aspnetcore\\2.13.20\\scalar.aspnetcore.2.13.20.nupkg.sha512",
+    "C:\\Users\\zzzxl\\.nuget\\packages\\swashbuckle.aspnetcore.swaggerui\\10.1.7\\swashbuckle.aspnetcore.swaggerui.10.1.7.nupkg.sha512"
+  ],
+  "logs": []
+}

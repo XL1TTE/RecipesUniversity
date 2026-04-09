@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "LQJQBtJFqTY=",
+  "success": true,
+  "projectFilePath": "D:\\dev\\Code\\Backend_Tasks\\EntertainMyFaith\\src\\EntertainMyFaith.Api.Mappers\\EntertainMyFaith.Api.Mappers.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\zzzxl\\.nuget\\packages\\riok.mapperly\\4.3.1\\riok.mapperly.4.3.1.nupkg.sha512"
+  ],
+  "logs": []
+}

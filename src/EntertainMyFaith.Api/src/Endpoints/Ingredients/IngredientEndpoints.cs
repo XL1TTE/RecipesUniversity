@@ -1,0 +1,88 @@
+using Api.Contracts.Requests;
+using Api.Contracts.Responses;
+using Domain.Models;
+using FluentValidation;
+using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.AspNetCore.Mvc;
+using Persistence;
+using Api.Mappers;
+using Microsoft.EntityFrameworkCore;
+
+namespace Api.Endpoints;
+
+internal static class IngredientEndpoints
+{
+    [ProducesResponseType<RecipeCreatedResponse>(StatusCodes.Status200OK)]
+    [ProducesResponseType<InternalServerError>(StatusCodes.Status500InternalServerError)]
+    internal static async Task<IResult> CreateIngredient(
+    [FromBody] CreateIngredientRequest request,
+    [FromServices] IValidator<CreateIngredientRequest> validator,
+    [FromServices] AppDbContext db)
+    {
+        var validation = await validator.ValidateAsync(request);
+        if (validation.IsValid is false)
+            return TypedResults.ValidationProblem(validation.ToDictionary());
+
+        var ingredient = Domain.Models.Ingredient.CreateNew(
+            name: new IngredientName(request.Name)
+        );
+        
+        var created = db.Ingredients.Add(ingredient);
+        await db.SaveChangesAsync();
+
+        return TypedResults.Ok(created.Entity.ToCreatedResponse());   
+    }
+
+    [ProducesResponseType<RecipeCreatedResponse>(StatusCodes.Status200OK)]
+    [ProducesResponseType<NotFound>(StatusCodes.Status404NotFound)]
+    [ProducesResponseType<InternalServerError>(StatusCodes.Status500InternalServerError)]
+    internal static async Task<IResult> GetById(
+        [FromRoute] string id,
+        [FromServices] AppDbContext db)
+    {
+        var ingredient = await db.Ingredients.FirstOrDefaultAsync(x => Equals(x.Id, new IngredientId(id)));
+
+        if (ingredient is null) return TypedResults.NotFound();
+
+        return TypedResults.Ok(ingredient.ToTransferObject());
+    }
+
+    [ProducesResponseType<RecipeCreatedResponse>(StatusCodes.Status200OK)]
+    [ProducesResponseType<InternalServerError>(StatusCodes.Status500InternalServerError)]
+    internal static async Task<IResult> Delete(
+    [FromRoute] string id,
+    [FromServices] AppDbContext db)
+    {
+        var ingredient = await db.Ingredients.FirstOrDefaultAsync(x => Equals(x.Id, new IngredientId(id)));
+        if(ingredient is not null) db.Ingredients.Remove(ingredient);
+
+        await db.SaveChangesAsync();
+
+        return TypedResults.Ok();
+    }
+
+    [ProducesResponseType<RecipeCreatedResponse>(StatusCodes.Status200OK)]
+    [ProducesResponseType<InternalServerError>(StatusCodes.Status500InternalServerError)]
+    internal static async Task<IResult> Update(
+    [FromRoute] string id,
+    [FromBody] UpdateIngredientRequest request,
+    [FromServices] AppDbContext db)
+    {
+        var ingredient = await db.Ingredients.FirstOrDefaultAsync(x => Equals(x.Id, new IngredientId(id)));
+        if (ingredient is not null) db.Ingredients.Remove(ingredient);
+
+        return TypedResults.Ok();
+    }
+
+    [ProducesResponseType<RecipeCreatedResponse>(StatusCodes.Status200OK)]
+    [ProducesResponseType<InternalServerError>(StatusCodes.Status500InternalServerError)]
+    internal static async Task<IResult> GetWithPagination(
+    [FromServices] AppDbContext db, 
+    [FromQuery] int skip = 0,
+    [FromQuery] int take = 10)
+    {
+        var ingredients = await db.Ingredients.Skip(skip).Take(take).AsNoTracking().ToListAsync();
+            
+        return TypedResults.Ok(ingredients.ToIngredientsResponse());
+    }
+}

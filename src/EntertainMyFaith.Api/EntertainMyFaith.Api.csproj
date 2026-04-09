@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FluentValidation.AspNetCore" Version="11.3.1" />
+    <PackageReference Include="MicroElements.AspNetCore.OpenApi.FluentValidation" Version="7.1.4" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.5" />
+    <PackageReference Include="Scalar.AspNetCore" Version="2.13.20" />
+    <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="10.1.7" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EntertainMyFaith.Api.Contracts\EntertainMyFaith.Api.Contracts.csproj" />
+    <ProjectReference Include="..\EntertainMyFaith.Api.Mappers\EntertainMyFaith.Api.Mappers.csproj" />
+    <ProjectReference Include="..\EntertainMyFaith.Persistence.Postgres\EntertainMyFaith.Persistence.Postgres.csproj" />
+    <ProjectReference Include="..\Shared.Monads\Shared.Monads.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="EntertainMyFaith.Api.Validation" />
+  </ItemGroup>
+
+</Project>

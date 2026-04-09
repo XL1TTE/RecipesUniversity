@@ -1,0 +1,18 @@
+using System.Runtime.Serialization;
+using Domain.Models;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+
+namespace Persistence.Configuration;
+
+internal sealed class AllergenConfiguration : IEntityTypeConfiguration<Allergen>
+{
+    public void Configure(EntityTypeBuilder<Allergen> builder)
+    {
+        builder.HasKey(e => e.Id);
+        builder.Property(e => e.Id).HasConversion(id => id.Uuid, id => new AllergenId(id));
+        
+        builder.Property(e => e.Name)
+        .HasConversion(name => name.Value, name => new AllergenName(name));        
+    }
+}

@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/Shared/">
+    <Project Path="src/Shared.Monads/Shared.Monads.csproj" />
+  </Folder>
+  
+  <Folder Name="/EntertainMyFaith/">    
+    <Project Path="src/EntertainMyFaith.Domain/EntertainMyFaith.Domain.csproj" />
+    <Project Path="src/EntertainMyFaith.Persistence.Postgres/EntertainMyFaith.Persistence.Postgres.csproj" />
+    <Project Path="src/EntertainMyFaith.AppHost/EntertainMyFaith.AppHost.csproj" />
+  </Folder>
+  <Folder Name="/EntertainMyFaith/Api/">
+    <Project Path="src/EntertainMyFaith.Api/EntertainMyFaith.Api.csproj" />
+    <Project Path="src/EntertainMyFaith.Api.Contracts/EntertainMyFaith.Api.Contracts.csproj" />
+    <Project Path="src/EntertainMyFaith.Api.Mappers/EntertainMyFaith.Api.Mappers.csproj" />
+  </Folder>
+</Solution>

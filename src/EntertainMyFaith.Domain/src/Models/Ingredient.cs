@@ -1,0 +1,30 @@
+namespace Domain.Models;
+
+public record struct IngredientId(string Uuid)
+{
+    public override string ToString() => Uuid;
+}
+public record struct IngredientName(string Value)
+{
+    public string Value { get; init; } = !String.IsNullOrWhiteSpace(Value)
+        ? Value.Trim()
+        : throw new ArgumentException("Invalid ingredient name");
+}
+
+public record Ingredient
+{
+    internal Ingredient(IngredientId id, IngredientName name) => (Id, Name) = (id, name);  
+    public IngredientId Id {get;}
+    public IngredientName Name {get; set;}
+}
+
+public static class IngredientExtensions
+{
+    extension(Ingredient ingredient)
+    {
+        public static Ingredient CreateNew(IngredientName name) 
+            => new Ingredient(new IngredientId(Guid.NewGuid().ToString()), name);
+        public static Ingredient Restore(IngredientId id, IngredientName name) 
+            => new Ingredient(id, name);
+    }
+}
