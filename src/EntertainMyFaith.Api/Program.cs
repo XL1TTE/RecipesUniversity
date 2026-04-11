@@ -1,16 +1,16 @@
 using Api.Endpoints.Routing;
 using Scalar.AspNetCore;
 using Api.Configuration;
-using MicroElements.AspNetCore.OpenApi.FluentValidation;
 using Persistence;
 using Api.Middlewares;
 
 var builder = WebApplication.CreateBuilder(args);
-
 builder.Services.AddLogging();
 
 builder.IncludeFluentValidation();
 builder.IncludePersistence(builder.Configuration.GetConnectionString("postgres-db") ?? throw new Exception("Unable to find connection string!"));
+
+builder.ConfigureJsonOptions();
 
 builder.IncludeOpenApiDocumentation();
 

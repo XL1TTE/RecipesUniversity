@@ -6,6 +6,8 @@ using Microsoft.AspNetCore.Mvc;
 using Persistence;
 using Api.Mappers;
 using Microsoft.EntityFrameworkCore;
+using Api.Contracts.Responses;
+using Microsoft.AspNetCore.JsonPatch.SystemTextJson;
 
 namespace Api.Endpoints;
 
@@ -31,6 +33,32 @@ internal static class AllergenEndpoints
         await db.SaveChangesAsync();
 
         return TypedResults.Ok(created.Entity.ToCreatedResponse());
+    }
+
+    [ProducesResponseType<AllergenUpdatedResponse>(StatusCodes.Status200OK)]
+    [ProducesResponseType<NotFound>(StatusCodes.Status404NotFound)]
+    [ProducesResponseType<InternalServerError>(StatusCodes.Status500InternalServerError)]
+    internal static async Task<IResult> Patch(
+    [FromRoute] string id,
+    [FromBody] JsonPatchDocument<Contracts.TransferObjects.AllergenPatch> patch,
+    [FromServices] IValidator<Contracts.TransferObjects.AllergenPatch> validator,
+    [FromServices] AppDbContext db)
+    {
+        var allergen = await db.Allergens.FirstOrDefaultAsync(x => Equals(x.Id, new AllergenId(id)));
+
+        if (allergen is null) return TypedResults.NotFound();
+
+        var patched = allergen.ToPatchObject();
+        patch.ApplyTo(patched);
+
+        var validation = validator.Validate(patched);
+        if (validation.IsValid == false) return TypedResults.ValidationProblem(validation.ToDictionary());
+
+        patched.ApplyPatch(allergen);
+
+        await db.SaveChangesAsync();
+
+        return TypedResults.Ok(allergen.ToUpdatedResponse());
     }
 
     [ProducesResponseType<Allergen>(StatusCodes.Status200OK)]

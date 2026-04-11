@@ -6,3 +6,8 @@ internal record struct IngredientCreatedResponse(
     string IngredientName
 );
 
+internal record struct IngredientUpdatedResponse(
+    string IngredientId,
+    string IngredientName
+);
+

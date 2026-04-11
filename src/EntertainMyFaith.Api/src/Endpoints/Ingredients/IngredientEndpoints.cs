@@ -7,6 +7,8 @@ using Microsoft.AspNetCore.Mvc;
 using Persistence;
 using Api.Mappers;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.JsonPatch.SystemTextJson;
+using Api.Contracts.TransferObjects;
 
 namespace Api.Endpoints;
 
@@ -61,17 +63,30 @@ internal static class IngredientEndpoints
         return TypedResults.Ok();
     }
 
-    [ProducesResponseType<RecipeCreatedResponse>(StatusCodes.Status200OK)]
+    [ProducesResponseType<IngredientUpdatedResponse>(StatusCodes.Status200OK)]
+    [ProducesResponseType<NotFound>(StatusCodes.Status404NotFound)]
     [ProducesResponseType<InternalServerError>(StatusCodes.Status500InternalServerError)]
-    internal static async Task<IResult> Update(
+    internal static async Task<IResult> Patch(
     [FromRoute] string id,
-    [FromBody] UpdateIngredientRequest request,
+    [FromBody] JsonPatchDocument<IngredientPatch> patch,
+    [FromServices] IValidator<IngredientPatch> validator,
     [FromServices] AppDbContext db)
     {
         var ingredient = await db.Ingredients.FirstOrDefaultAsync(x => Equals(x.Id, new IngredientId(id)));
-        if (ingredient is not null) db.Ingredients.Remove(ingredient);
 
-        return TypedResults.Ok();
+        if (ingredient is null) return TypedResults.NotFound();
+
+        var patched = ingredient.ToPatchObject();
+        patch.ApplyTo(patched);
+
+        var validation = validator.Validate(patched);
+        if (validation.IsValid == false) return TypedResults.ValidationProblem(validation.ToDictionary());
+
+        patched.ApplyPatch(ingredient);
+
+        await db.SaveChangesAsync();
+
+        return TypedResults.Ok(ingredient.ToUpdatedResponse());
     }
 
     [ProducesResponseType<RecipeCreatedResponse>(StatusCodes.Status200OK)]

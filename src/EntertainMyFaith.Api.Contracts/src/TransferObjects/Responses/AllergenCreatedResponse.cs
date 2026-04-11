@@ -4,3 +4,7 @@ internal record AllergenCreatedResponse(
     string AllergenId,
     string AllergenName
 );
+internal record AllergenUpdatedResponse(
+    string AllergenId,
+    string AllergenName
+);

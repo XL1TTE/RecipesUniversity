@@ -14,10 +14,23 @@ internal static partial class IngredientMapper
     [MapProperty(nameof(Ingredient.Name), nameof(Contracts.TransferObjects.Ingredient.IngredientName))]
     internal static partial Contracts.TransferObjects.Ingredient ToTransferObject(this Ingredient source);
 
+    [MapperIgnoreSource(nameof(Ingredient.Id))]
+    [MapProperty(nameof(Ingredient.Name), nameof(Contracts.TransferObjects.IngredientPatch.IngredientName))]
+    internal static partial Contracts.TransferObjects.IngredientPatch ToPatchObject(this Ingredient source);
+    internal static partial IQueryable<Contracts.TransferObjects.IngredientPatch> ToPatchObject(this IQueryable<Ingredient> source);
+
+    [MapProperty(nameof(Contracts.TransferObjects.IngredientPatch.IngredientName), nameof(Ingredient.Name))]
+    internal static partial void ApplyPatch(this Contracts.TransferObjects.IngredientPatch patch, Ingredient target);
+
+
     [MapProperty(nameof(Ingredient.Name), nameof(IngredientCreatedResponse.IngredientName))]
     [MapProperty(nameof(Ingredient.Id), nameof(IngredientCreatedResponse.IngredientId))]
     internal static partial IngredientCreatedResponse ToCreatedResponse(this Ingredient source);
-    
+
+    [MapProperty(nameof(Ingredient.Name), nameof(IngredientCreatedResponse.IngredientName))]
+    [MapProperty(nameof(Ingredient.Id), nameof(IngredientCreatedResponse.IngredientId))]
+    internal static partial IngredientUpdatedResponse ToUpdatedResponse(this Ingredient source);
+
     internal static IngredientsResponse ToIngredientsResponse(this IEnumerable<Ingredient> source) 
         => new IngredientsResponse(source.Select(x => x.ToTransferObject()).ToArray());
 }

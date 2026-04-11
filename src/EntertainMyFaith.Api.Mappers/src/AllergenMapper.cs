@@ -8,15 +8,29 @@ namespace Api.Mappers;
 [UseStaticMapper(typeof(AllergenMembersMapper))]
 internal static partial class AllergenMapper
 {
+    [MapProperty(nameof(Allergen.Name), nameof(Contracts.TransferObjects.Allergen.AllergenName))]
+    internal static partial Contracts.TransferObjects.Allergen ToTransferObject(this Allergen source);
+
+
+    [MapperIgnoreSource(nameof(Allergen.Id))]
+    [MapProperty(nameof(Allergen.Name), nameof(Contracts.TransferObjects.AllergenPatch.AllergenName))]
+    internal static partial Contracts.TransferObjects.AllergenPatch ToPatchObject(this Allergen source);
+
+    [MapProperty(nameof(Contracts.TransferObjects.AllergenPatch.AllergenName), nameof(Allergen.Name))]
+    internal static partial void ApplyPatch(this Contracts.TransferObjects.AllergenPatch patch, Allergen target);
+
     [MapProperty(nameof(Allergen.Id), nameof(AllergenCreatedResponse.AllergenId))]
     [MapProperty(nameof(Allergen.Name), nameof(AllergenCreatedResponse.AllergenName))]
     internal static partial AllergenCreatedResponse ToCreatedResponse(this Allergen source);
 
-    [MapProperty(nameof(Allergen.Name), nameof(Contracts.TransferObjects.Allergen.AllergenName))]
-    internal static partial Contracts.TransferObjects.Allergen ToTransferObject(this Allergen source);
+    [MapProperty(nameof(Allergen.Id), nameof(AllergenCreatedResponse.AllergenId))]
+    [MapProperty(nameof(Allergen.Name), nameof(AllergenCreatedResponse.AllergenName))]
+    internal static partial AllergenUpdatedResponse ToUpdatedResponse(this Allergen source);
+
 
     internal static AllergensResponse ToAllergensResponse(this IEnumerable<Allergen> source)
         => new AllergensResponse(source.Select(x => x.ToTransferObject()).ToArray());
+
 }
 
 internal static class AllergenMembersMapper
