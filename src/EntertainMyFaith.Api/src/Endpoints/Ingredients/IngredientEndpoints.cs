@@ -97,7 +97,23 @@ internal static class IngredientEndpoints
     [FromQuery] int take = 10)
     {
         var ingredients = await db.Ingredients.Skip(skip).Take(take).AsNoTracking().ToListAsync();
-            
+
         return TypedResults.Ok(ingredients.ToIngredientsResponse());
+    }
+
+    [ProducesResponseType<ICollection<RecipeLight>>(StatusCodes.Status200OK)]
+    [ProducesResponseType<InternalServerError>(StatusCodes.Status500InternalServerError)]
+    internal static async Task<IResult> GetRecipes(
+    [FromRoute] string id,
+    [FromServices] AppDbContext db)
+    {
+        var ids = db.RecipeIngredients
+            .Where(x => Equals(x.IngredientId, new IngredientId(id)))
+            .AsNoTracking()
+            .Select(x => x.RecipeId);
+
+        var recipes = db.Recipes.Where(x => ids.Contains(x.Id)).ToLightRecipeProjection();
+
+        return TypedResults.Ok(await recipes.ToListAsync());
     }
 }

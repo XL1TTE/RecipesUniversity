@@ -18,6 +18,8 @@ internal static partial class RecipeMapper
     [MapProperty(nameof(Recipe.Id), nameof(RecipeExtended.Id))]
     [MapProperty(nameof(Recipe.Name), nameof(RecipeExtended.RecipeName))]
     internal static partial RecipeExtended ToExtendedRecipe(this Recipe source);
+    internal static partial IQueryable<RecipeExtended> ToExtendedRecipeProjection(this IQueryable<Recipe> source);
+
 
     [MapProperty(nameof(Recipe.Id), nameof(RecipeExtended.Id))]
     [MapProperty(nameof(Recipe.Name), nameof(RecipeExtended.RecipeName))]
@@ -25,8 +27,20 @@ internal static partial class RecipeMapper
     [MapperIgnoreSource(nameof(Recipe.Allergens))]
     internal static partial RecipeLight ToLightRecipe(this Recipe source);
 
+    internal static partial IQueryable<RecipeLight> ToLightRecipeProjection(this IQueryable<Recipe> source);
+
     internal static RecipesResponse ToRecipesResponse(this IEnumerable<Recipe> source)
         => new RecipesResponse(source.Select(x => x.ToLightRecipe()).ToArray());
+
+    internal static IQueryable<object> ToSelectiveProjection(this IQueryable<Recipe> query, HashSet<RecipeSelect> fields)
+        => query.Select(x => new
+        {
+            Id = fields.Contains(RecipeSelect.id) ? x.Id.Uuid : null,
+            Name = fields.Contains(RecipeSelect.name) ? x.Name.Value : null,
+            Ingredients = fields.Contains(RecipeSelect.ingredients) ? x.Ingredients.Select(i => i.ToTransferObject()) : null,
+            Allergens = fields.Contains(RecipeSelect.allergens) ? x.Allergens.Select(i => i.ToTransferObject()) : null,
+        });
+
 }
 
 internal static class RecipeMembersMapper

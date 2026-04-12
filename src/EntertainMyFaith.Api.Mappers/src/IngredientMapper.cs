@@ -13,6 +13,8 @@ internal static partial class IngredientMapper
 
     [MapProperty(nameof(Ingredient.Name), nameof(Contracts.TransferObjects.Ingredient.IngredientName))]
     internal static partial Contracts.TransferObjects.Ingredient ToTransferObject(this Ingredient source);
+    internal static partial IQueryable<Contracts.TransferObjects.Ingredient> ToTransferObjectProjection(this IQueryable<Ingredient> source);
+
 
     [MapperIgnoreSource(nameof(Ingredient.Id))]
     [MapProperty(nameof(Ingredient.Name), nameof(Contracts.TransferObjects.IngredientPatch.IngredientName))]

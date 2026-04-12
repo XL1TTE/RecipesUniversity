@@ -12,10 +12,12 @@ internal static partial class RecipeIngredientMapper
 {
 
     [MapperIgnoreSource(nameof(RecipeIngredient.Id))]
-    [MapperIgnoreSource(nameof(RecipeIngredient.RecipeId))]     
-    [MapperIgnoreSource(nameof(RecipeIngredient.IngredientId))] 
-    internal static partial Contracts.TransferObjects.RecipeIngredient ToTransferObject(RecipeIngredient source);
-    
+    [MapperIgnoreSource(nameof(RecipeIngredient.RecipeId))]
+    [MapperIgnoreSource(nameof(RecipeIngredient.IngredientId))]
+    internal static partial Contracts.TransferObjects.RecipeIngredient ToTransferObject(this RecipeIngredient source);
+
+    internal static partial IQueryable<Contracts.TransferObjects.RecipeIngredient> ToTransferObjectProjection(this IQueryable<RecipeIngredient> source);
+
     internal static RecipeIngredient AttachToRecipe(this AttachIngredientToRecipe source, RecipeId recipeId) 
         => RecipeIngredient.CreateNew(
             recipe: recipeId, 

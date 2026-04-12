@@ -22,6 +22,8 @@ internal static class ValidationConfiguration
             builder.Services.AddOpenApi(options =>
             {
                 options.AddFluentValidationRules();
+
+                options.AddDocumentTransformer<ApiDocumentIntroTransformer>();
             });
 
             return builder;

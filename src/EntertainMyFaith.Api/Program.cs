@@ -16,12 +16,16 @@ builder.IncludeOpenApiDocumentation();
 
 var app = builder.Build();
 
-app.UseMiddleware<ExceptionToInternalErrorMiddleware>();
+app.UseMiddleware<ExceptionToHttpErrorMiddleware>();
 
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
-    app.MapScalarApiReference("/scalar");
+    app.MapScalarApiReference("/scalar", options =>
+    {
+        options.Title = "Recipes API";
+        options.Layout = ScalarLayout.Classic;
+    });
     app.UseSwaggerUI(config =>
     {
         config.SwaggerEndpoint("/openapi/v1.json", "Api swagger docs");

@@ -14,8 +14,10 @@ internal sealed class RecipeConfiguration : IEntityTypeConfiguration<Recipe>
 
         builder.HasMany(e => e.Ingredients).WithOne().HasForeignKey(e => e.RecipeId);
         builder.HasMany(e => e.Allergens).WithMany();
-        
-        builder.Property(e => e.Name)
-        .HasConversion(name => name.Value, name => new RecipeName(name));
+
+        builder.ComplexProperty(e => e.Name, builder =>
+        {
+            builder.Property(name => name.Value).HasColumnName("Name");
+        });
     }
 }

@@ -18,8 +18,9 @@ public record struct RecipeName(string Value)
 public class Recipe
 {
     internal Recipe(RecipeId id, RecipeName name) => (Id, Name) = (id, name);
-    
-    public RecipeId Id {get; }
+    private Recipe() { }
+
+    public RecipeId Id { get; init; }
     public RecipeName Name {get; set;}
 
     public Collection<RecipeIngredient> Ingredients {get; set;} = [];

@@ -13,8 +13,9 @@ public record struct IngredientName(string Value)
 
 public record Ingredient
 {
-    internal Ingredient(IngredientId id, IngredientName name) => (Id, Name) = (id, name);  
-    public IngredientId Id {get;}
+    internal Ingredient(IngredientId id, IngredientName name) => (Id, Name) = (id, name);
+    private Ingredient() { }
+    public IngredientId Id { get; init; }
     public IngredientName Name {get; set;}
 }
 
