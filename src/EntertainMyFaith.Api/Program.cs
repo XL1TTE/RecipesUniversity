@@ -10,6 +10,7 @@ builder.Services.AddLogging();
 builder.IncludeFluentValidation();
 builder.IncludePersistence(builder.Configuration.GetConnectionString("postgres-db") ?? throw new Exception("Unable to find connection string!"));
 
+builder.ConfigureWolverine();
 builder.ConfigureJsonOptions();
 
 builder.IncludeOpenApiDocumentation();

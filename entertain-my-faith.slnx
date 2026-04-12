@@ -13,4 +13,7 @@
     <Project Path="src/EntertainMyFaith.Api.Contracts/EntertainMyFaith.Api.Contracts.csproj" />
     <Project Path="src/EntertainMyFaith.Api.Mappers/EntertainMyFaith.Api.Mappers.csproj" />
   </Folder>
+  <Folder Name="/EntertainMyFaith/Workers/">
+    <Project Path="src/EntertainMyFaith.LLMAgentWorker/EntertainMyFaith.LLMAgentWorker.csproj" />
+  </Folder>
 </Solution>

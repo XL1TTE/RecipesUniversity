@@ -9,6 +9,7 @@ using Api.Mappers;
 using Microsoft.EntityFrameworkCore;
 using Api.Contracts.TransferObjects;
 using System.Diagnostics;
+using Wolverine;
 
 namespace Api.Endpoints.Recepies;
 
@@ -130,5 +131,15 @@ internal static class RecipeEndpoints
         await db.SaveChangesAsync();
 
         return TypedResults.Ok();
+    }
+
+    [ProducesResponseType<Accepted>(StatusCodes.Status202Accepted)]
+    [ProducesResponseType<InternalServerError>(StatusCodes.Status500InternalServerError)]
+    internal static async Task<IResult> GenerateRecipe(
+        [FromBody] RequestRecipeGeneration request,
+        [FromServices] IMessageBus bus)
+    {
+        await bus.SendAsync(new Contracts.Messages.RequestRecipeGeneration(request.Prompt));
+        return TypedResults.Accepted("none");
     }
 }

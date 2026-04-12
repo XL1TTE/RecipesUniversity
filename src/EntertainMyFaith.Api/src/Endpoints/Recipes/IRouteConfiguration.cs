@@ -46,5 +46,12 @@ internal static partial class IRouteBuilderExtensions
                 $"""
                 Searchs for the record by id and remove it if found any.
                 """);
+
+        root.MapPost("/generate", RecipeEndpoints.GenerateRecipe)
+            .WithSummary("Generate recipe")
+            .WithDescription(
+                $"""
+                Ask ai agent to try generate recipe from your prompt
+                """);
     }
 }
