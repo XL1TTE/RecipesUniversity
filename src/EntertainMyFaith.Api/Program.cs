@@ -6,6 +6,7 @@ using Api.Middlewares;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddLogging();
+builder.Services.AddHttpContextAccessor();
 
 builder.IncludeFluentValidation();
 builder.IncludePersistence(builder.Configuration.GetConnectionString("postgres-db") ?? throw new Exception("Unable to find connection string!"));

@@ -137,9 +137,14 @@ internal static class RecipeEndpoints
     [ProducesResponseType<InternalServerError>(StatusCodes.Status500InternalServerError)]
     internal static async Task<IResult> GenerateRecipe(
         [FromBody] RequestRecipeGeneration request,
-        [FromServices] IMessageBus bus)
+        [FromServices] IMessageBus bus,
+        [FromServices] IHttpContextAccessor httpContextAccessor)
     {
-        await bus.SendAsync(new Contracts.Messages.RequestRecipeGeneration(request.Prompt));
+        var httpContext = httpContextAccessor.HttpContext;
+        var baseUrl = $"{httpContext?.Request.Scheme}://{httpContext?.Request.Host}";
+        var schemaUrl = $"{baseUrl}/openapi/v1.json";
+
+        await bus.SendAsync(new Contracts.Messages.RequestRecipeGeneration(request.Prompt, schemaUrl));
         return TypedResults.Accepted("none");
     }
 }

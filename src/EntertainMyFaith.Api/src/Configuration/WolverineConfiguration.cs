@@ -16,6 +16,8 @@ internal static class WolverineConfiguration
                 
                 options.PublishMessage<RequestRecipeGeneration>().ToRabbitRoutingKey("Recipe.Tasks", "Task.Recipe.Generate");
                 options.PublishMessage<LogRecipeGeneration>().ToRabbitRoutingKey("Recipe.Tasks", "Task.Recipe.Log");
+
+                options.ListenToRabbitQueue("Task.Recipe.Generate.Completed").DefaultIncomingMessage<RecipeGenerationCompleted>();
             });
 
             return builder;

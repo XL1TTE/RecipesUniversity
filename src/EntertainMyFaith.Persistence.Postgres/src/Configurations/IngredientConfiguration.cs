@@ -9,7 +9,7 @@ internal sealed class IngredientConfiguration : IEntityTypeConfiguration<Ingredi
     public void Configure(EntityTypeBuilder<Ingredient> builder)
     {
         builder.HasKey(e => e.Id);
-        builder.Property(e => e.Id).HasConversion(id => id.Uuid, id => new IngredientId(id));
+        builder.Property(e => e.Id).HasConversion(id => id.Value, id => new IngredientId(id));
 
 
         builder.ComplexProperty(e => e.Name, builder =>

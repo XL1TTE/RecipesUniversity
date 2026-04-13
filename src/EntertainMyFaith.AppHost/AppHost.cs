@@ -13,14 +13,14 @@ var messaging = builder.AddRabbitMQ(
     password: messaging_password)
     .WithManagementPlugin();
 
+var llm_worker = builder.AddProject<EntertainMyFaith_LLMAgentWorker>("llm-worker")
+    .WithReference(messaging)
+    .WaitFor(messaging);
+
 var api = builder.AddProject<EntertainMyFaith_Api>("api")
     .WithReference(db)
     .WithReference(messaging)
-    .WaitFor(db);
-
-var llm_worker = builder.AddProject<EntertainMyFaith_LLMAgentWorker>("llm-worker")
-    .WithReference(db)
-    .WithReference(messaging)
-    .WaitFor(db);
+    .WaitFor(db)
+    .WaitFor(llm_worker);
 
 builder.Build().Run();

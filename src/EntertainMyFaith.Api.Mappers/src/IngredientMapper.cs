@@ -43,5 +43,5 @@ internal static class IngredientMembersMapper
     internal static IngredientName MapName(string source) => new IngredientName(source);
     internal static string MapName(IngredientName source) => source.Value;
     internal static IngredientId MapId(string source) => new IngredientId(source);
-    internal static string MapId(IngredientId source) => source.Uuid;
+    internal static string MapId(IngredientId source) => source.Value;
 }

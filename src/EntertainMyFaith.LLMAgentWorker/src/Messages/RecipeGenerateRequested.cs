@@ -6,5 +6,14 @@ namespace Worker.Tasks.Messages;
 /// </summary>
 /// <param name="Prompt">Recipe generation prompt</param>
 public record RecipeGenerateRequested(
-    string Prompt
+    string Prompt,
+    string OpenApiSchemaUrl
+);
+
+/// <summary>
+/// Message signalising that recipe generation is over
+/// </summary>
+/// <param name="Json">Json representation of generated data</param>
+public record RecipeGenerationCompleted(
+    string Json
 );

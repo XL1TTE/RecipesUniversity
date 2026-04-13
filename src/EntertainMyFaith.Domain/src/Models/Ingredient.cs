@@ -1,8 +1,8 @@
 namespace Domain.Models;
 
-public record struct IngredientId(string Uuid)
+public record struct IngredientId(string Value)
 {
-    public override string ToString() => Uuid;
+    public override string ToString() => Value;
 }
 public record struct IngredientName(string Value)
 {

@@ -11,6 +11,8 @@ public record struct AllergenName(string Value)
 public record Allergen
 {
     internal Allergen(AllergenId id, AllergenName name) => (Id, Name) = (id, name);
+    private Allergen() { }
+
     public AllergenId Id {get;}
     public AllergenName Name {get; set;}
 }
