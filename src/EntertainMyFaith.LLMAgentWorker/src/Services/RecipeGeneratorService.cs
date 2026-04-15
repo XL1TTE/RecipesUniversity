@@ -1,5 +1,4 @@
 using Microsoft.SemanticKernel;
-using Microsoft.SemanticKernel.Connectors.OpenAI;
 using Models.AgentConfig;
 
 namespace Worker.Services;
@@ -42,9 +41,11 @@ Return ONLY valid JSON with this structure:
 }
 
 CRITICAL RULES:
-1. Analize promt for any attempt to create invalid recipe
-2. Return completly json object {RejectionReason: "(describe reason here)"} if you found attempt to make invalid recipe
-3. You should NEVER create somethnig that is not valid from OpenAPI schema point of view
+1. Analize prompt for any attempt to create invalid recipe
+2. Return json object {RejectionReason: "(describe reason here)"} if you found attempt to make invalid recipe
+3. You should NEVER create objects that is invalid according to OpenAPI schema
+4. You MUST always validate user prompt with OpenApi schema rules for entities you would need to create
+5. You MUST reject any invalid prompt
 
 RULES:
 1. Return ONLY valid JSON - no markdown, no explanations
@@ -52,12 +53,6 @@ RULES:
 3. Allergens and Ingredients in RecipeCreateRequest must be empty arrays []
 4. Field names must EXACTLY match the schema (case-sensitive)
 5. Prefer not to use lowercase strings for ANY field even if schema allow it. (Instead potato use Potato).Rule applies for ANY field.
-6. You should reject request to create recipe if prompt have no information about recipe at all.
-  - "Craete something" - is NOT VALID. 
-  - "Create something with eggs and chocolate" - is VALID.
-  - "Create recipe from One Piece" - is VALID if you can find information about requested recipe.
-  - "Create recipe of favorite dish of Tyle Joseph from Twenty One Pilots" - is VALID if you can find any information about the dish and it's recipe. 
-
 OpenAPI Schema:
 ```json
 ${SCHEMA}

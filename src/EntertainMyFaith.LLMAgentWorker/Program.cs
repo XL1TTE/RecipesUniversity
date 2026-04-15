@@ -6,9 +6,12 @@ using Worker.Tasks.Messages;
 
 var builder = WebApplication.CreateBuilder(args);
 
+AppContext.SetSwitch("Microsoft.SemanticKernel.Experimental.GenAI.EnableOTelDiagnosticsSensitive", true);
+builder.AddServiceDefaults();
+
 builder.Services.AddSingleton(
     (provider) => new AgentConfig(
-        ApiKey: builder.Configuration["ApiKey:OpenAI"] ?? throw new Exception("Api key is not found!"),
+        ApiKey: builder.Configuration["ApiKey:OpenRouter"] ?? throw new Exception("Api key is not found!"),
         // ModelId: "minimax/minimax-m2.5:free"
         ModelId: "nvidia/nemotron-3-super-120b-a12b:free"
     ));

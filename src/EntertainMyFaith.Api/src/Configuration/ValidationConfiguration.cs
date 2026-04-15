@@ -24,6 +24,7 @@ internal static class ValidationConfiguration
                 options.AddFluentValidationRules();
 
                 options.AddDocumentTransformer<ApiDocumentIntroTransformer>();
+                options.AddSchemaTransformer<CreateRecipeRequestTransformer>();
             });
 
             return builder;

@@ -1,7 +1,5 @@
-using System.Text.Json;
 using JasperFx.Core;
 using Models.Agent.Results;
-using Polly.Fallback;
 using Wolverine.Attributes;
 using Wolverine.ErrorHandling;
 using Wolverine.Runtime.Handlers;
@@ -19,7 +17,7 @@ public static class RecipeGenerateRequestedHandler
   {
     chain.OnException<Exception>()
         .RetryWithCooldown(2.Seconds(), 5.Seconds(), 10.Seconds())
-        .Then.Discard();
+        .Then.PauseThenRequeue(1.Hours());
   }
 
   public static async IAsyncEnumerable<object> Consume(

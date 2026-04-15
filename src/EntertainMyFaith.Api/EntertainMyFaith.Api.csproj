@@ -22,6 +22,7 @@
   <ItemGroup>
     <ProjectReference Include="..\EntertainMyFaith.Api.Contracts\EntertainMyFaith.Api.Contracts.csproj" />
     <ProjectReference Include="..\EntertainMyFaith.Api.Mappers\EntertainMyFaith.Api.Mappers.csproj" />
+    <ProjectReference Include="..\EntertainMyFaith.DefaultServices\EntertainMyFaith.DefaultServices.csproj" />
     <ProjectReference Include="..\EntertainMyFaith.Persistence.Postgres\EntertainMyFaith.Persistence.Postgres.csproj" />
     <ProjectReference Include="..\Shared.Monads\Shared.Monads.csproj" />
   </ItemGroup>

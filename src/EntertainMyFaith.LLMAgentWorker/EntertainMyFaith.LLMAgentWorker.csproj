@@ -14,4 +14,8 @@
     <PackageReference Include="WolverineFx.RabbitMQ" Version="5.30.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\EntertainMyFaith.DefaultServices\EntertainMyFaith.DefaultServices.csproj" />
+  </ItemGroup>
+
 </Project>

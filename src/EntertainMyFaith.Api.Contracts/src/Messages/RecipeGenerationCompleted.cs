@@ -17,7 +17,7 @@ public record IngredientToCreate
 {
     public string Name { get; init; } = string.Empty;
     public int Quantity { get; init; }
-    public Measurement Measurement { get; init; }
+    public string Measurement { get; init; } = string.Empty;
 }
 
 public record AllergenToCreate

@@ -12,7 +12,7 @@ namespace Api.Contracts.Requests;
 public record AttachIngredientToRecipe(
   string IngredientId,
   int Quantity,
-  Measurement Measurement
+  string Measurement
 );
 
 /// <summary>

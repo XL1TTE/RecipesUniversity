@@ -1,6 +1,5 @@
 
 using Api.Contracts.Requests;
-using Api.Contracts.TransferObjects;
 using Api.Validation.Patterns;
 using Domain.Models;
 using FluentValidation;
@@ -31,7 +30,7 @@ internal sealed class CreateRecipeRequestValidator
         RuleForEach(x => x.Allergens)
             .MustAsync(async (id, _) =>
             {
-                return await db.Allergens.FirstOrDefaultAsync(x => new AllergenId(id) == x.Id) != null;
+                return await db.Allergens.AnyAsync(x => new AllergenId(id) == x.Id);
             }).WithMessage("Entity with provided id not exist.");
     }
 }
@@ -42,15 +41,19 @@ internal sealed class RecipeIngredientValidator
     public RecipeIngredientValidator(AppDbContext db)
     {
         RuleFor(x => x.IngredientId).Matches(Pattern.GuidPattern);
-    
-        RuleFor(x => x.Measurement).IsInEnum();
+
+        RuleFor(x => x.Measurement).Must(value =>
+        {
+            return Enum.GetNames<Contracts.TransferObjects.Measurement>().Contains(value);
+        }).WithMessage("Invalid measurement value.");
+
         RuleFor(x => x.Quantity).GreaterThan(0);
 
         RuleFor(x => x.IngredientId)
             .MustAsync(async (id, _) =>
             {
                 return await db.Ingredients
-                    .FirstOrDefaultAsync(x => new IngredientId(id) == x.Id) != null;
+                    .AnyAsync(x => new IngredientId(id) == x.Id);
             }).WithMessage("Entity with provided id not exist.");
     }
 }

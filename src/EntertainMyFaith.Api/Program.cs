@@ -5,6 +5,9 @@ using Persistence;
 using Api.Middlewares;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.AddServiceDefaults();
+
 builder.Services.AddLogging();
 builder.Services.AddHttpContextAccessor();
 

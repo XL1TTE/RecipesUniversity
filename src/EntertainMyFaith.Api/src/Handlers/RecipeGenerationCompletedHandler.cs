@@ -40,11 +40,11 @@ public static class RecipeGenerationCompletedHandler
 
         // Step 1: Create/find allergens and attach to recipe
         var allergenNames = data.AllergensToCreate.Select(x => x.Name).ToList();
-        var exisingAllergens = await db.Allergens.Where(x => allergenNames.Contains(x.Name.Value)).ToDictionaryAsync(x => x.Name.Value);
-        
+        var existingAllergens = await db.Allergens.Where(x => allergenNames.Contains(x.Name.Value)).ToDictionaryAsync(x => x.Name.Value);
+
         foreach (var allergenData in data.AllergensToCreate)
         {
-            if (exisingAllergens.TryGetValue(allergenData.Name, out var existing))
+            if (existingAllergens.TryGetValue(allergenData.Name, out var existing))
             {
                 recipe.Allergens.Add(existing);
                 continue;
@@ -59,15 +59,15 @@ public static class RecipeGenerationCompletedHandler
 
         // Step 2: Create/find ingredients
         var ingredientNames = data.IngredientsToCreate.Select(x => x.Name).ToList();
-        var exisingIngredients = await db.Ingredients.Where(x => ingredientNames.Contains(x.Name.Value)).ToDictionaryAsync(x => x.Name.Value);
+        var existingIngredients = await db.Ingredients.Where(x => ingredientNames.Contains(x.Name.Value)).ToDictionaryAsync(x => x.Name.Value);
 
         foreach (var ingredientData in data.IngredientsToCreate)
         {
             IngredientId ingredientId;
 
-            if (exisingIngredients.TryGetValue(ingredientData.Name, out var exising))
+            if (existingIngredients.TryGetValue(ingredientData.Name, out var existing))
             {
-                ingredientId = exising.Id;
+                ingredientId = existing.Id;
             }
             else
             {

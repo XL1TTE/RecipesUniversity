@@ -7,6 +7,7 @@
     <Project Path="src/EntertainMyFaith.Domain/EntertainMyFaith.Domain.csproj" />
     <Project Path="src/EntertainMyFaith.Persistence.Postgres/EntertainMyFaith.Persistence.Postgres.csproj" />
     <Project Path="src/EntertainMyFaith.AppHost/EntertainMyFaith.AppHost.csproj" />
+    <Project Path="src/EntertainMyFaith.DefaultServices/EntertainMyFaith.DefaultServices.csproj" />
   </Folder>
   <Folder Name="/EntertainMyFaith/Api/">
     <Project Path="src/EntertainMyFaith.Api/EntertainMyFaith.Api.csproj" />

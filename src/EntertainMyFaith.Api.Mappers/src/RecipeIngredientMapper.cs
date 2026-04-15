@@ -23,7 +23,7 @@ internal static partial class RecipeIngredientMapper
             recipe: recipeId, 
             ingredient: new IngredientId(source.IngredientId), 
             quantity: source.Quantity,
-            measurement: source.Measurement.ToDomain());
+            measurement: Enum.Parse<Contracts.TransferObjects.Measurement>(source.Measurement).ToDomain());
 
     internal static Measurement ToDomain(this Contracts.TransferObjects.Measurement source) => source switch
     {
