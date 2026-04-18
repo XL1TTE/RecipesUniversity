@@ -1,10 +1,10 @@
-using Api.Endpoints.Recepies;
+using Api.Endpoints.Recipes;
 
 namespace Api.Endpoints.Routing;
 
 internal static partial class IRouteBuilderExtensions
 {
-    internal static void IncludeRecepies(this IEndpointRouteBuilder builder)
+    internal static void IncludeRecipes(this IEndpointRouteBuilder builder)
     {
         var root = builder.MapGroup("/recipe");
 
@@ -24,19 +24,19 @@ internal static partial class IRouteBuilderExtensions
                 On success, this endpoint will return full recipe model with all navigation properties.
                 """);
 
-        root.MapGet("filter", RecipeEndpoints.GetWithFilters)
-            .WithSummary("Filter recipe")
-            .WithDescription(
-                $"""
-                Search recipes that matches specified filters.
-                On success, this endpoint will return light recipe model without navigation properties.
-                """);
-
         root.MapGet("", RecipeEndpoints.GetWithPagination)
-            .WithSummary("Get with pagination")
+            .WithSummary("Get recipes")
             .WithDescription(
                 $"""
-                Returns recipes, using pagination. Alow to specify sorting order of recipes in result.
+                Returns recipes using pagination and optional filtering/sorting.
+                
+                Filter parameter format: 'key:value|key:value'
+                Supported keys:
+                - name: search in recipe name (e.g., name:pasta)
+                - ingredients: search for recipes containing specific ingredients, comma separated (e.g., ingredients:tomato,basil)
+                
+                Example: filter=name:pasta|ingredients:tomato,basil&skip=0&take=10&sort=name
+                
                 On success, this endpoint will return light recipe models without navigation properties.
                 """);
 

@@ -19,11 +19,15 @@ public record AttachIngredientToRecipe(
 /// Contains the details of new recipe record
 /// </summary>
 /// <param name="RecipeName">Name of the recipe</param>
+/// <param name="RecipeDescription">Description of the recipe</param>
+/// <param name="CookingTime">Approximate time to cook</param>
 /// <param name="CuisineId">Id of the cuisine with which recipe is associated</param>
 /// <param name="Allergens">Collection of recipe's allergen ids. Those will be validated by existence in the data base.</param>
 /// <param name="Ingredients">Collection of recipe's ingredient ids. Those will be validated by existence in the data base.</param>
 public record CreateRecipeRequest(
   string RecipeName,
+  string RecipeDescription,
+  TimeSpan CookingTime,
   string CuisineId,
   IImmutableList<string> Allergens,  
   IImmutableList<AttachIngredientToRecipe> Ingredients  

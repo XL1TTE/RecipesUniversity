@@ -12,6 +12,7 @@ builder.Services.AddLogging();
 builder.Services.AddHttpContextAccessor();
 
 builder.IncludeFluentValidation();
+builder.IncludeAuthentication();
 builder.IncludePersistence(builder.Configuration.GetConnectionString("postgres-db") ?? throw new Exception("Unable to find connection string!"));
 
 builder.ConfigureWolverine();
@@ -26,11 +27,7 @@ app.UseMiddleware<ExceptionToHttpErrorMiddleware>();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
-    app.MapScalarApiReference("/scalar", options =>
-    {
-        options.Title = "Recipes API";
-        options.Layout = ScalarLayout.Classic;
-    });
+    app.IncludeScalar();
     app.UseSwaggerUI(config =>
     {
         config.SwaggerEndpoint("/openapi/v1.json", "Api swagger docs");
@@ -39,7 +36,10 @@ if (app.Environment.IsDevelopment())
     await app.IncludeDatabaseAsync<AppDbContext>();
 }
 
-app.IncludeRecepies();
+app.UseAuthentication();
+app.UseAuthorization();
+
+app.IncludeRecipes();
 app.IncludeIngredients();
 app.IncludeAllergens();
 

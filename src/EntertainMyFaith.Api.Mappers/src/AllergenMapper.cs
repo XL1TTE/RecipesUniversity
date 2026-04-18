@@ -8,6 +8,13 @@ namespace Api.Mappers;
 [UseStaticMapper(typeof(AllergenMembersMapper))]
 internal static partial class AllergenMapper
 {
+    internal static System.Linq.Expressions.Expression<Func<Allergen, Contracts.TransferObjects.Allergen>> ToTransferObjectExpression { get; } =
+    (source) => new Contracts.TransferObjects.Allergen
+    {
+        Id = source.Id.Value,
+        AllergenName = source.Name.Value
+    };
+
     [MapProperty(nameof(Allergen.Name), nameof(Contracts.TransferObjects.Allergen.AllergenName))]
     internal static partial Contracts.TransferObjects.Allergen ToTransferObject(this Allergen source);
 
@@ -38,5 +45,5 @@ internal static class AllergenMembersMapper
     internal static AllergenName MapName(string source) => new AllergenName(source);
     internal static string MapName(AllergenName source) => source.Value;
     internal static AllergenId MapId(string source) => new AllergenId(source);
-    internal static string MapId(AllergenId source) => source.Uuid;
+    internal static string MapId(AllergenId source) => source.Value;
 }

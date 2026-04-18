@@ -1,5 +1,6 @@
 
 using System.Diagnostics;
+using System.Linq.Expressions;
 using Api.Contracts.Requests;
 using Domain.Models;
 using Riok.Mapperly.Abstractions;
@@ -17,6 +18,13 @@ internal static partial class RecipeIngredientMapper
     internal static partial Contracts.TransferObjects.RecipeIngredient ToTransferObject(this RecipeIngredient source);
 
     internal static partial IQueryable<Contracts.TransferObjects.RecipeIngredient> ToTransferObjectProjection(this IQueryable<RecipeIngredient> source);
+
+    internal static Expression<Func<RecipeIngredient, Contracts.TransferObjects.RecipeIngredient>> ToTransferObjectExpression { get; } = (source) => new Contracts.TransferObjects.RecipeIngredient
+    {
+        Quantity = source.Quantity,
+        Measurement = (Contracts.TransferObjects.Measurement)source.Measurement,
+        Ingredient = source.Ingredient.ToTransferObject()
+    };
 
     internal static RecipeIngredient AttachToRecipe(this AttachIngredientToRecipe source, RecipeId recipeId) 
         => RecipeIngredient.CreateNew(

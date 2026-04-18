@@ -35,8 +35,11 @@ internal static partial class IRouteBuilderExtensions
         root.MapGet("{id}/recipes", IngredientEndpoints.GetRecipes)
             .WithSummary("Get recipes by ingredient")
             .WithDescription(
-                $"""
+                """
                 Returns all recipes that use the specified ingredient.
+                The `include` query parameter allows specifying which navigation properties to include.
+                Supported values: `ingredients`, `allergens`.
+                Example: `/ingredient/{id}/recipes?include=ingredients,allergens`
                 """);
 
         root.MapGet("", IngredientEndpoints.GetWithPagination)

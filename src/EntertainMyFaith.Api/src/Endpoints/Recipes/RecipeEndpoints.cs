@@ -11,7 +11,7 @@ using Api.Contracts.TransferObjects;
 using System.Diagnostics;
 using Wolverine;
 
-namespace Api.Endpoints.Recepies;
+namespace Api.Endpoints.Recipes;
 
 internal static class RecipeEndpoints
 {
@@ -32,9 +32,14 @@ internal static class RecipeEndpoints
         var allergenIds = request.Allergens.Select(x => new AllergenId(x)).ToHashSet();
         var allergens = db.Allergens.Where(x => allergenIds.Contains(x.Id));
 
-        var recipe = Recipe.CreateNew(new RecipeName(request.RecipeName));
+        var recipe = Recipe.CreateNew(
+            name: new RecipeName(request.RecipeName),
+            description: new RecipeDescription(request.RecipeDescription),
+            cookingTime: request.CookingTime
+        );
 
-        foreach(var allergen in allergens){
+        foreach (var allergen in allergens)
+        {
             recipe.Allergens.Add(allergen);
         }
 
@@ -52,10 +57,8 @@ internal static class RecipeEndpoints
     [ProducesResponseType<InternalServerError>(StatusCodes.Status500InternalServerError)]
     internal static async Task<IResult> GetById(
         [FromRoute] string id,
-        [FromQuery] RecipeSelect[] select,
         [FromServices] AppDbContext db)
     {
-        Console.WriteLine(select.Count());
         var recipe = db.Recipes.Where(x => Equals(x.Id, new RecipeId(id)))
             .Include(x => x.Ingredients)
             .ThenInclude(x => x.Ingredient)
@@ -65,58 +68,48 @@ internal static class RecipeEndpoints
 
         if (recipe.Any() == false) return TypedResults.NotFound();
 
-        if (!select.Any()) return TypedResults.Ok(await recipe.ToExtendedRecipeProjection().FirstOrDefaultAsync());
-
-        return TypedResults.Ok(await recipe.ToSelectiveProjection(select.ToHashSet()).FirstOrDefaultAsync());
+        return TypedResults.Ok(await recipe.ToExtendedRecipeProjection().FirstOrDefaultAsync());
     }
 
     [ProducesResponseType<ICollection<RecipeLight>>(StatusCodes.Status200OK)]
     [ProducesResponseType<InternalServerError>(StatusCodes.Status500InternalServerError)]
     internal static async Task<IResult> GetWithPagination(
     [FromServices] AppDbContext db,
+    [FromQuery] RecipeFilter? filter = null,
     [FromQuery] RecipeSorting sort = RecipeSorting.id,
     [FromQuery] int skip = 0,
     [FromQuery] int take = 10)
     {
-        var recipes = db.Recipes.AsNoTracking();
+        var query = db.Recipes.AsNoTracking();
 
-        recipes = sort switch
+        if (filter is not null)
         {
-            RecipeSorting.id => recipes.OrderBy(x => x.Id),
-            RecipeSorting.id_desc => recipes.OrderByDescending(x => x.Id),
-            RecipeSorting.name => recipes.OrderBy(x => x.Name.Value),
-            RecipeSorting.name_desc => recipes.OrderByDescending(x => x.Name.Value),
+            if (!string.IsNullOrWhiteSpace(filter.Name))
+            {
+                var namePattern = $"%{filter.Name.ToLower()}%";
+                query = query.Where(x => EF.Functions.Like(x.Name.Value.ToLower(), namePattern));
+            }
+
+            if (filter.Ingredients is not null && filter.Ingredients.Any())
+            {
+                query = query.Where(x => x.Ingredients.Any(i => filter.Ingredients.Contains(i.Ingredient.Name.Value)));
+            }
+        }
+
+        query = sort switch
+        {
+            RecipeSorting.id => query.OrderBy(x => x.Id),
+            RecipeSorting.id_desc => query.OrderByDescending(x => x.Id),
+            RecipeSorting.name => query.OrderBy(x => x.Name.Value),
+            RecipeSorting.name_desc => query.OrderByDescending(x => x.Name.Value),
             _ => throw new UnreachableException(),
         };
-        recipes = recipes.Skip(skip).Take(take);
 
-        return TypedResults.Ok(await recipes.ToLightRecipeProjection().ToListAsync());
-    }
-    [ProducesResponseType<ICollection<RecipeLight>>(StatusCodes.Status200OK)]
-    [ProducesResponseType<InternalServerError>(StatusCodes.Status500InternalServerError)]
-    internal static async Task<IResult> GetWithFilters(
-    [FromServices] AppDbContext db,
-    [FromQuery] string? Name,
-    [FromQuery] QueryArray? Ingredients)
-    {
-        Ingredients ??= new QueryArray([]);
+        var recipes = await query.Skip(skip).Take(take)
+            .ToLightRecipeProjection()
+            .ToListAsync();
 
-        var query = db.Recipes.AsQueryable();
-
-        if (!string.IsNullOrWhiteSpace(Name))
-        {
-            var namePattern = $"%{Name.ToLower()}%";
-            query = query.Where(x => EF.Functions.Like(x.Name.Value.ToLower(), namePattern));
-        }
-
-        if (Ingredients.Any())
-        {
-            query = query.Where(x => x.Ingredients.Any(i => Ingredients.Contains(i.Ingredient.Name.Value)));
-        }
-
-        var recipes = query.ToLightRecipeProjection();
-
-        return TypedResults.Ok(await recipes.ToListAsync());
+        return TypedResults.Ok(recipes);
     }
 
     [ProducesResponseType<RecipeCreatedResponse>(StatusCodes.Status200OK)]

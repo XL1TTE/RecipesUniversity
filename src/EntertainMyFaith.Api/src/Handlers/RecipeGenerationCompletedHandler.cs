@@ -35,7 +35,11 @@ public static class RecipeGenerationCompletedHandler
             return;
         }
 
-        var recipe = Recipe.CreateNew(new RecipeName(data.RecipeCreateRequest.RecipeName));
+        var recipe = Recipe.CreateNew(
+            name: new RecipeName(data.RecipeCreateRequest.RecipeName),
+            description: new RecipeDescription(data.RecipeCreateRequest.RecipeDescription),
+            cookingTime: data.RecipeCreateRequest.CookingTime
+        );
         db.Recipes.Add(recipe);
 
         // Step 1: Create/find allergens and attach to recipe
@@ -88,6 +92,6 @@ public static class RecipeGenerationCompletedHandler
 
         await db.SaveChangesAsync();
 
-        logger.LogInformation("Recipe created successfully: {RecipeId}", recipe.Id.Uuid);
+        logger.LogInformation("Recipe created successfully: {RecipeId}", recipe.Id.Value);
     }
 }

@@ -3,6 +3,7 @@ using Api.Contracts.Requests;
 using Api.Validation.Patterns;
 using Domain.Models;
 using FluentValidation;
+using JasperFx.Core;
 using Microsoft.EntityFrameworkCore;
 using Persistence;
 
@@ -17,7 +18,16 @@ internal sealed class CreateRecipeRequestValidator
             .NotEmpty()
             .MinimumLength(6)
             .MaximumLength(32);
-            
+
+        RuleFor(x => x.RecipeDescription)
+            .NotEmpty()
+            .MinimumLength(6)
+            .MaximumLength(255);
+
+        RuleFor(x => x.CookingTime)
+            .LessThan(2.Days())
+            .GreaterThan(1.Minutes());
+
         RuleForEach(x => x.Allergens)
             .Matches(Pattern.GuidPattern);
         

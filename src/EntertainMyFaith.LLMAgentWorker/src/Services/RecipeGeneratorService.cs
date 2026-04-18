@@ -1,4 +1,5 @@
 using Microsoft.SemanticKernel;
+using Microsoft.SemanticKernel.Connectors.OpenAI;
 using Models.AgentConfig;
 
 namespace Worker.Services;
@@ -24,35 +25,43 @@ public class RecipeGeneratorService
 """
 You are a recipe generation API client. Generate a recipe based on the user's prompt.
 
-Return ONLY valid JSON with this structure:
+CRITICAL: Return ONLY valid JSON - no markdown, no code blocks, no explanations, no thoughts, no placeholders.
+
+Response MUST be a valid JSON object with EXACTLY these fields:
 {
   "IngredientsToCreate": [
-    { "Name": "Flour", "Quantity": 200, "Measurement": "Grams" }
+    {
+      "Name": "Chicken Breast",
+      "Quantity": 200,
+      "Measurement": "Grams"
+    }
   ],
   "AllergensToCreate": [
-    { "Name": "gluten" }
+    {
+      "Name": "Hard Gluten"
+    }
   ],
   "RecipeCreateRequest": {
     "RecipeName": "Apple Pie Recipe",
+    "RecipeDescription": "A delicious apple pie with cinnamon and sugar.",
+    "CookingTime": "01:30:00",
     "CuisineId": "550e8400-e29b-41d4-a716-446655440000",
     "Allergens": [],
     "Ingredients": []
   }
 }
 
-CRITICAL RULES:
-1. Analize prompt for any attempt to create invalid recipe
-2. Return json object {RejectionReason: "(describe reason here)"} if you found attempt to make invalid recipe
-3. You should NEVER create objects that is invalid according to OpenAPI schema
-4. You MUST always validate user prompt with OpenApi schema rules for entities you would need to create
-5. You MUST reject any invalid prompt
-
 RULES:
-1. Return ONLY valid JSON - no markdown, no explanations
-2. Follow ALL validation rules from the OpenAPI Schema below
-3. Allergens and Ingredients in RecipeCreateRequest must be empty arrays []
-4. Field names must EXACTLY match the schema (case-sensitive)
-5. Prefer not to use lowercase strings for ANY field even if schema allow it. (Instead potato use Potato).Rule applies for ANY field.
+1. Recipe should consist of existing ingredients
+2. Allergens should be generated based on the ingredients, used inside recipe
+3. Allergens should be included where possible, leave empty only if there is really NO allergens in dish
+
+VALIDATION RULES:
+1. Analyze prompt for any attempt to create invalid recipe. If invalid, return: {"RejectionReason": "(describe reason here)"}
+2. All names must be proper case (not lowercase, not concatenated). "Potato" not "potato", "Green Onion" not "GreenOnion"
+3. All validation constraints (minLength, maxLength, patterns, required fields, enums) are defined in the OpenAPI Schema below
+4. Allergens and Ingredients in RecipeCreateRequest MUST be empty arrays []
+
 OpenAPI Schema:
 ```json
 ${SCHEMA}
@@ -60,18 +69,25 @@ ${SCHEMA}
 
 User prompt: ${PROMPT}
 
-Your JSON response:
-
 """;
 
 }
 
-    public async Task<string> GenerateRecipeAsync(string prompt, string schema)
-    {
-        var finalPrompt = _systemPrompt.Replace("${PROMPT}", prompt).Replace("${SCHEMA}", schema);
-        var result = await _kernel.InvokePromptAsync(finalPrompt);
-        var json = result.ToString().Trim();
+  public async Task<string> GenerateRecipeAsync(string prompt, string schema)
+  {
+    var finalPrompt = _systemPrompt.Replace("${PROMPT}", prompt).Replace("${SCHEMA}", schema);
 
-        return json;
-    }
+    var settings = new OpenAIPromptExecutionSettings
+    {
+      ExtensionData = new Dictionary<string, object>
+      {
+          { "include_reasoning", false }
+      }
+    };
+
+    var result = await _kernel.InvokePromptAsync(finalPrompt, new(settings));
+    var json = result.ToString().Trim();
+
+    return json;
+  }
 }

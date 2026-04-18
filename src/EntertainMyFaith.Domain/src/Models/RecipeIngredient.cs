@@ -10,7 +10,7 @@ public record RecipeIngredient(
     Measurement Measurement
 )
 {
-    public Ingredient Ingredient {get; init;} = null!;
+    public Ingredient Ingredient { get; init; } = null!;
 }
 
 public static class RecipeIngredientExtensions

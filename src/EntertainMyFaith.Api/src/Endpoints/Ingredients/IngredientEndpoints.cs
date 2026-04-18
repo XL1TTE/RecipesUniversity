@@ -9,11 +9,14 @@ using Api.Mappers;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.JsonPatch.SystemTextJson;
 using Api.Contracts.TransferObjects;
+using SparseFields.EntityFrameworkCore.Postgres;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Api.Endpoints;
 
 internal static class IngredientEndpoints
 {
+    [Authorize]
     [ProducesResponseType<RecipeCreatedResponse>(StatusCodes.Status200OK)]
     [ProducesResponseType<InternalServerError>(StatusCodes.Status500InternalServerError)]
     internal static async Task<IResult> CreateIngredient(
@@ -101,18 +104,29 @@ internal static class IngredientEndpoints
         return TypedResults.Ok(ingredients.ToIngredientsResponse());
     }
 
-    [ProducesResponseType<ICollection<RecipeLight>>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ICollection<object>>(StatusCodes.Status200OK)]
     [ProducesResponseType<InternalServerError>(StatusCodes.Status500InternalServerError)]
     internal static async Task<IResult> GetRecipes(
-    [FromRoute] string id,
-    [FromServices] AppDbContext db)
+        [FromRoute] string id,
+        [FromQuery] QueryArray? include,
+        [FromQuery] QueryArray? select,
+        [FromServices] AppDbContext db)
     {
+        select ??= new QueryArray(["name", "id", "ingredients.ingredient.name", "ingredients.measurement", "ingredients.quantity"]);
+
         var ids = db.RecipeIngredients
             .Where(x => Equals(x.IngredientId, new IngredientId(id)))
             .AsNoTracking()
             .Select(x => x.RecipeId);
 
-        var recipes = db.Recipes.Where(x => ids.Contains(x.Id)).ToLightRecipeProjection();
+        var recipes = db.Recipes
+            .Where(x => ids.Contains(x.Id))
+            .Project(select, splitQuery: true);
+
+        // .ToSelectiveProjection(
+        //     include: include?.Select(x => x.ToLowerInvariant()).ToHashSet() ?? [],
+        //     select: select?.Select(x => x.ToLowerInvariant()).ToHashSet() ?? []
+        // );
 
         return TypedResults.Ok(await recipes.ToListAsync());
     }

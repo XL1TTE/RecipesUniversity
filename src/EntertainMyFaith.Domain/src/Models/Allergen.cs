@@ -1,7 +1,7 @@
 
 namespace Domain.Models;
 
-public record struct AllergenId(string Uuid);
+public record struct AllergenId(string Value);
 public record struct AllergenName(string Value)
 {
     public string Value {get; init; } = !String.IsNullOrWhiteSpace(Value) 

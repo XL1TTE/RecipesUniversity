@@ -1,4 +1,5 @@
-
+using Persistence.Maps;
+using SparseFields.Core;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -12,7 +13,15 @@ public static class WebHostBuilderExtensions
         {
             options.UseNpgsql(connection);
         });
-        
+
+        services.AddSparseFields(options =>
+        {
+            options.WithMap(new RecipeMap());
+            options.WithMap(new RecipeIngredientMap());
+            options.WithMap(new IngredientMap());
+            options.WithMap(new AllergenMap());
+        });
+
         return services;
     }
 }
