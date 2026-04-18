@@ -11,6 +11,7 @@ using Microsoft.AspNetCore.JsonPatch.SystemTextJson;
 using Api.Contracts.TransferObjects;
 using SparseFields.EntityFrameworkCore.Postgres;
 using Microsoft.AspNetCore.Authorization;
+using Api.Auth;
 
 namespace Api.Endpoints;
 
@@ -22,14 +23,16 @@ internal static class IngredientEndpoints
     internal static async Task<IResult> CreateIngredient(
     [FromBody] CreateIngredientRequest request,
     [FromServices] IValidator<CreateIngredientRequest> validator,
-    [FromServices] AppDbContext db)
+    [FromServices] AppDbContext db,
+    [FromServices] IUserIdentityContext identity)
     {
         var validation = await validator.ValidateAsync(request);
         if (validation.IsValid is false)
             return TypedResults.ValidationProblem(validation.ToDictionary());
 
         var ingredient = Domain.Models.Ingredient.CreateNew(
-            name: new IngredientName(request.Name)
+            name: new IngredientName(request.Name),
+            creatorId: identity.UserId
         );
         
         var created = db.Ingredients.Add(ingredient);
@@ -52,32 +55,45 @@ internal static class IngredientEndpoints
         return TypedResults.Ok(ingredient.ToTransferObject());
     }
 
+    [Authorize]
     [ProducesResponseType<RecipeCreatedResponse>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ForbidHttpResult>(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType<NotFound>(StatusCodes.Status404NotFound)]
     [ProducesResponseType<InternalServerError>(StatusCodes.Status500InternalServerError)]
     internal static async Task<IResult> Delete(
     [FromRoute] string id,
-    [FromServices] AppDbContext db)
+    [FromServices] AppDbContext db,
+    [FromServices] IUserIdentityContext identity)
     {
         var ingredient = await db.Ingredients.FirstOrDefaultAsync(x => Equals(x.Id, new IngredientId(id)));
-        if(ingredient is not null) db.Ingredients.Remove(ingredient);
+        if (ingredient is null) return TypedResults.NotFound();
+
+        if (ingredient.CreatorId != identity.UserId) return TypedResults.Forbid();
+
+        db.Ingredients.Remove(ingredient);
 
         await db.SaveChangesAsync();
 
         return TypedResults.Ok();
     }
 
+    [Authorize]
     [ProducesResponseType<IngredientUpdatedResponse>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ForbidHttpResult>(StatusCodes.Status403Forbidden)]
     [ProducesResponseType<NotFound>(StatusCodes.Status404NotFound)]
     [ProducesResponseType<InternalServerError>(StatusCodes.Status500InternalServerError)]
     internal static async Task<IResult> Patch(
     [FromRoute] string id,
     [FromBody] JsonPatchDocument<IngredientPatch> patch,
     [FromServices] IValidator<IngredientPatch> validator,
-    [FromServices] AppDbContext db)
+    [FromServices] AppDbContext db,
+    [FromServices] IUserIdentityContext identity)
     {
         var ingredient = await db.Ingredients.FirstOrDefaultAsync(x => Equals(x.Id, new IngredientId(id)));
 
         if (ingredient is null) return TypedResults.NotFound();
+
+        if (ingredient.CreatorId != identity.UserId) return TypedResults.Forbid();
 
         var patched = ingredient.ToPatchObject();
         patch.ApplyTo(patched);

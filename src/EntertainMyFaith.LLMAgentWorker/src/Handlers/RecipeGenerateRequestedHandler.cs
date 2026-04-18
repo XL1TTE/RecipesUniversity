@@ -46,6 +46,6 @@ public static class RecipeGenerateRequestedHandler
     }
 
     logger.LogInformation("[AGENT]: Recipe generated successfully!");
-    yield return new RecipeGenerationCompleted(response);
+    yield return new RecipeGenerationCompleted(task.CreatorId, response);
   }
 }

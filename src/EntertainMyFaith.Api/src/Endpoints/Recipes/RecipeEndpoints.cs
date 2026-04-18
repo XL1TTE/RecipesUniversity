@@ -10,6 +10,9 @@ using Microsoft.EntityFrameworkCore;
 using Api.Contracts.TransferObjects;
 using System.Diagnostics;
 using Wolverine;
+using Microsoft.AspNetCore.Authorization;
+using Api.Auth;
+using Microsoft.AspNetCore.JsonPatch.SystemTextJson;
 
 namespace Api.Endpoints.Recipes;
 
@@ -22,9 +25,9 @@ internal static class RecipeEndpoints
     internal static async Task<IResult> CreateRecipe(
         [FromBody] CreateRecipeRequest request,
         [FromServices] IValidator<CreateRecipeRequest> validator,
-        [FromServices] AppDbContext db)
+        [FromServices] AppDbContext db,
+        [FromServices] IUserIdentityContext identity)
     {
-
         var validation = await validator.ValidateAsync(request);
         if (validation.IsValid is false)
             return TypedResults.ValidationProblem(validation.ToDictionary());
@@ -35,7 +38,8 @@ internal static class RecipeEndpoints
         var recipe = Recipe.CreateNew(
             name: new RecipeName(request.RecipeName),
             description: new RecipeDescription(request.RecipeDescription),
-            cookingTime: request.CookingTime
+            cookingTime: request.CookingTime,
+            creatorId: identity.UserId
         );
 
         foreach (var allergen in allergens)
@@ -112,32 +116,77 @@ internal static class RecipeEndpoints
         return TypedResults.Ok(recipes);
     }
 
+    [Authorize]
     [ProducesResponseType<RecipeCreatedResponse>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ForbidHttpResult>(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType<NotFound>(StatusCodes.Status404NotFound)]
     [ProducesResponseType<InternalServerError>(StatusCodes.Status500InternalServerError)]
     internal static async Task<IResult> Delete(
         [FromRoute] string id,
-        [FromServices] AppDbContext db)
+        [FromServices] AppDbContext db,
+        [FromServices] IUserIdentityContext identity)
     {
         var recipe = await db.Recipes.FirstOrDefaultAsync(x => Equals(x.Id, new RecipeId(id)));
-        if(recipe is not null) db.Recipes.Remove(recipe);
+        if (recipe is null) return TypedResults.NotFound();
 
+        if (recipe.CreatorId != identity.UserId)
+            return TypedResults.Forbid();
+
+        db.Recipes.Remove(recipe);
         await db.SaveChangesAsync();
 
         return TypedResults.Ok();
     }
 
+    [Authorize]
+    [ProducesResponseType<RecipeCreatedResponse>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ForbidHttpResult>(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType<NotFound>(StatusCodes.Status404NotFound)]
+    [ProducesResponseType<InternalServerError>(StatusCodes.Status500InternalServerError)]
+    internal static async Task<IResult> Patch(
+        [FromRoute] string id,
+        [FromBody] JsonPatchDocument<RecipePatch> patch,
+        [FromServices] AppDbContext db,
+        [FromServices] IUserIdentityContext identity)
+    {
+        var recipe = await db.Recipes.FirstOrDefaultAsync(x => Equals(x.Id, new RecipeId(id)));
+        if (recipe is null) return TypedResults.NotFound();
+
+        if (recipe.CreatorId != identity.UserId)
+            return TypedResults.Forbid();
+
+        var patchDto = new RecipePatch
+        {
+            RecipeName = recipe.Name.Value,
+            RecipeDescription = recipe.Description.Value,
+            CookingTime = recipe.CookingTime
+        };
+
+        patch.ApplyTo(patchDto);
+
+        recipe.Name = new RecipeName(patchDto.RecipeName!);
+        recipe.Description = new RecipeDescription(patchDto.RecipeDescription!);
+        recipe.CookingTime = patchDto.CookingTime!.Value;
+
+        await db.SaveChangesAsync();
+
+        return TypedResults.Ok(recipe.ToCreatedResponse());
+    }
+
+    [Authorize]
     [ProducesResponseType<Accepted>(StatusCodes.Status202Accepted)]
     [ProducesResponseType<InternalServerError>(StatusCodes.Status500InternalServerError)]
     internal static async Task<IResult> GenerateRecipe(
         [FromBody] RequestRecipeGeneration request,
         [FromServices] IMessageBus bus,
-        [FromServices] IHttpContextAccessor httpContextAccessor)
+        [FromServices] IHttpContextAccessor httpContextAccessor,
+        [FromServices] IUserIdentityContext identity)
     {
         var httpContext = httpContextAccessor.HttpContext;
         var baseUrl = $"{httpContext?.Request.Scheme}://{httpContext?.Request.Host}";
         var schemaUrl = $"{baseUrl}/openapi/v1.json";
 
-        await bus.SendAsync(new Contracts.Messages.RequestRecipeGeneration(request.Prompt, schemaUrl));
+        await bus.SendAsync(new Contracts.Messages.RequestRecipeGeneration(identity.UserId.Value, request.Prompt, schemaUrl));
         return TypedResults.Accepted("none");
     }
 }

@@ -6,9 +6,11 @@ namespace Api.Contracts.Responses;
 /// </summary>
 /// <param name="IngredientId">Id attached to the created ingredient record</param>
 /// <param name="IngredientName">Ingredient name</param>
+/// <param name="CreatorId">Author of ingredient</param>
 internal record struct IngredientCreatedResponse(
     string IngredientId,
-    string IngredientName
+    string IngredientName,
+    string CreatorId
 );
 
 /// <summary>
@@ -16,8 +18,10 @@ internal record struct IngredientCreatedResponse(
 /// </summary>
 /// <param name="IngredientId">Id to the updated ingredient record</param>
 /// <param name="IngredientName">Ingredient name</param>
+/// <param name="CreatorId">User id who created the record</param>
 internal record struct IngredientUpdatedResponse(
     string IngredientId,
-    string IngredientName
+    string IngredientName,
+    string CreatorId
 );
 

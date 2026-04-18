@@ -13,6 +13,8 @@ internal sealed class AllergenConfiguration : IEntityTypeConfiguration<Allergen>
 
         builder.Property(e => e.Id).HasConversion(id => id.Value, id => new AllergenId(id));
 
+        builder.Property(e => e.CreatorId).HasConversion(id => id.Value, value => new CreatorId(value));
+
         builder.ComplexProperty(e => e.Name, builder =>
         {
             builder.Property(name => name.Value)

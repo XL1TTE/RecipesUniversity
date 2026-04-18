@@ -24,11 +24,13 @@ public record struct RecipeName(string Value)
 
 public class Recipe
 {
-    internal Recipe(RecipeId id, RecipeName name, RecipeDescription description, TimeSpan cookingTime)
-        => (Id, Name, Description, CookingTime) = (id, name, description, cookingTime);
+    internal Recipe(RecipeId id, RecipeName name, RecipeDescription description, TimeSpan cookingTime, CreatorId creatorId)
+        => (Id, Name, Description, CookingTime, CreatorId) = (id, name, description, cookingTime, creatorId);
     private Recipe() { }
 
     public RecipeId Id { get; init; }
+    public CreatorId CreatorId { get; set; }
+    public Author Author { get; set; } = null!;
     public RecipeName Name {get; set;}
     public RecipeDescription Description { get; set; }
     public TimeSpan CookingTime { get; set; }
@@ -40,9 +42,9 @@ public static class RecipeExtensions
 {
     extension(Recipe recipe)
     {
-        public static Recipe CreateNew(RecipeName name, RecipeDescription description, TimeSpan cookingTime)
-            => new Recipe(new RecipeId(Guid.NewGuid().ToString()), name, description, cookingTime);
-        public static Recipe Restore(RecipeId id, RecipeName name, RecipeDescription description, TimeSpan cookingTime)
-            => new Recipe(id, name, description, cookingTime);
+        public static Recipe CreateNew(RecipeName name, RecipeDescription description, TimeSpan cookingTime, CreatorId creatorId)
+            => new Recipe(new RecipeId(Guid.NewGuid().ToString()), name, description, cookingTime, creatorId);
+        public static Recipe Restore(RecipeId id, RecipeName name, RecipeDescription description, TimeSpan cookingTime, CreatorId creatorId)
+            => new Recipe(id, name, description, cookingTime, creatorId);
     }
 }

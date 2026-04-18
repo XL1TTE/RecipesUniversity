@@ -35,10 +35,12 @@ public static class RecipeGenerationCompletedHandler
             return;
         }
 
+        var creatorId = new CreatorId(message.creatorId);
         var recipe = Recipe.CreateNew(
             name: new RecipeName(data.RecipeCreateRequest.RecipeName),
             description: new RecipeDescription(data.RecipeCreateRequest.RecipeDescription),
-            cookingTime: data.RecipeCreateRequest.CookingTime
+            cookingTime: data.RecipeCreateRequest.CookingTime,
+            creatorId: creatorId
         );
         db.Recipes.Add(recipe);
 
@@ -54,7 +56,7 @@ public static class RecipeGenerationCompletedHandler
                 continue;
             }
 
-            var allergen = Allergen.CreateNew(new AllergenName(allergenData.Name));
+            var allergen = Allergen.CreateNew(new AllergenName(allergenData.Name), creatorId);
             db.Allergens.Add(allergen);
             recipe.Allergens.Add(allergen);
 
@@ -75,7 +77,7 @@ public static class RecipeGenerationCompletedHandler
             }
             else
             {
-                var ingredient = Ingredient.CreateNew(new IngredientName(ingredientData.Name));
+                var ingredient = Ingredient.CreateNew(new IngredientName(ingredientData.Name), creatorId);
                 var created = db.Ingredients.Add(ingredient);
                 ingredientId = created.Entity.Id;
             }

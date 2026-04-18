@@ -15,11 +15,13 @@ internal static partial class AllergenMapper
         AllergenName = source.Name.Value
     };
 
+    [MapperIgnoreSource(nameof(Allergen.CreatorId))]
     [MapProperty(nameof(Allergen.Name), nameof(Contracts.TransferObjects.Allergen.AllergenName))]
     internal static partial Contracts.TransferObjects.Allergen ToTransferObject(this Allergen source);
 
 
     [MapperIgnoreSource(nameof(Allergen.Id))]
+    [MapperIgnoreSource(nameof(Allergen.CreatorId))]
     [MapProperty(nameof(Allergen.Name), nameof(Contracts.TransferObjects.AllergenPatch.AllergenName))]
     internal static partial Contracts.TransferObjects.AllergenPatch ToPatchObject(this Allergen source);
 

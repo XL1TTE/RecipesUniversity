@@ -7,6 +7,7 @@ namespace Api.Mappers;
 
 [Mapper]
 [UseStaticMapper(typeof(AllergenMapper))]
+[UseStaticMapper(typeof(AuthorMapper))]
 [UseStaticMapper(typeof(RecipeMembersMapper))]
 [UseStaticMapper(typeof(RecipeIngredientMapper))]
 internal static partial class RecipeMapper
@@ -23,12 +24,12 @@ internal static partial class RecipeMapper
     internal static partial IQueryable<RecipeExtended> ToExtendedRecipeProjection(this IQueryable<Recipe> source);
 
 
-    [MapProperty(nameof(Recipe.Id), nameof(RecipeExtended.Id))]
-    [MapProperty(nameof(Recipe.Name), nameof(RecipeExtended.RecipeName))]
+    [MapProperty(nameof(Recipe.Name), nameof(RecipeLight.RecipeName))]
     [MapperIgnoreSource(nameof(Recipe.Ingredients))]
     [MapperIgnoreSource(nameof(Recipe.Allergens))]
     [MapperIgnoreSource(nameof(Recipe.Description))]
     [MapperIgnoreSource(nameof(Recipe.CookingTime))]
+    [MapperIgnoreSource(nameof(Recipe.Author))]
     internal static partial RecipeLight ToLightRecipe(this Recipe source);
 
     internal static partial IQueryable<RecipeLight> ToLightRecipeProjection(this IQueryable<Recipe> source);
@@ -56,4 +57,6 @@ internal static class RecipeMembersMapper
     internal static string MapDescription(RecipeDescription source) => source.Value;
     internal static RecipeId MapId(string source) => new RecipeId(source);
     internal static string MapId(RecipeId source) => source.Value;
+    internal static CreatorId MapCreatorId(string source) => new CreatorId(source);
+    internal static string MapCreatorId(CreatorId source) => source.Value;
 }

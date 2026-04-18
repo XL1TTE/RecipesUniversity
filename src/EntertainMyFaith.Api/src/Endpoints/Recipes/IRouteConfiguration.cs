@@ -40,6 +40,13 @@ internal static partial class IRouteBuilderExtensions
                 On success, this endpoint will return light recipe models without navigation properties.
                 """);
 
+        root.MapPatch("{id}", RecipeEndpoints.Patch)
+            .WithSummary("Update recipe")
+            .WithDescription(
+                $"""
+                Updates recipe record using JSON Patch. Only author can update the recipe.
+                """);
+
         root.MapDelete("{id}", RecipeEndpoints.Delete)
             .WithSummary("Delete recipe")
             .WithDescription(

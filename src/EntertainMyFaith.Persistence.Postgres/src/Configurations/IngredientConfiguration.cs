@@ -13,6 +13,8 @@ internal sealed class IngredientConfiguration : IEntityTypeConfiguration<Ingredi
 
         builder.Property(e => e.Id).HasConversion(id => id.Value, id => new IngredientId(id));
 
+        builder.Property(e => e.CreatorId).HasConversion(id => id.Value, value => new CreatorId(value));
+
 
         builder.ComplexProperty(e => e.Name, builder =>
         {

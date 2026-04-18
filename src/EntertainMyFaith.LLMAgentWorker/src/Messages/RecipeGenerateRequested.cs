@@ -6,6 +6,7 @@ namespace Worker.Tasks.Messages;
 /// </summary>
 /// <param name="Prompt">Recipe generation prompt</param>
 public record RecipeGenerateRequested(
+    string CreatorId,
     string Prompt,
     string OpenApiSchemaUrl
 );
@@ -15,5 +16,6 @@ public record RecipeGenerateRequested(
 /// </summary>
 /// <param name="Json">Json representation of generated data</param>
 public record RecipeGenerationCompleted(
+    string CreatorId,
     string Json
 );

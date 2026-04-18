@@ -1,3 +1,4 @@
+using Api.Auth;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 
@@ -22,7 +23,9 @@ internal static class AuthConfiguration
         {
             var authority = builder.Configuration.GetAuthority();
             var clientId = builder.Configuration.GetValue<string>("Identity:ClientId");
-            
+
+            builder.Services.AddScoped<IUserIdentityContext, UserIdentityContext>();
+
             builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
                    .AddJwtBearer(options =>
                    {

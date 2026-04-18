@@ -13,19 +13,20 @@ public record struct IngredientName(string Value)
 
 public record Ingredient
 {
-    internal Ingredient(IngredientId id, IngredientName name) => (Id, Name) = (id, name);
+    internal Ingredient(IngredientId id, IngredientName name, CreatorId creatorId) => (Id, Name, CreatorId) = (id, name, creatorId);
     private Ingredient() { }
     public IngredientId Id { get; init; }
     public IngredientName Name {get; set;}
+    public CreatorId CreatorId {get; init;}
 }
 
 public static class IngredientExtensions
 {
     extension(Ingredient ingredient)
     {
-        public static Ingredient CreateNew(IngredientName name) 
-            => new Ingredient(new IngredientId(Guid.NewGuid().ToString()), name);
-        public static Ingredient Restore(IngredientId id, IngredientName name) 
-            => new Ingredient(id, name);
+        public static Ingredient CreateNew(IngredientName name, CreatorId creatorId) 
+            => new Ingredient(new IngredientId(Guid.NewGuid().ToString()), name, creatorId);
+        public static Ingredient Restore(IngredientId id, IngredientName name, CreatorId creatorId) 
+            => new Ingredient(id, name, creatorId);
     }
 }

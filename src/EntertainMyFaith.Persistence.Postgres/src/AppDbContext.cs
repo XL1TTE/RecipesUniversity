@@ -12,6 +12,7 @@ public sealed class AppDbContext : DbContext
     public DbSet<Ingredient> Ingredients {get; init;}
     public DbSet<Allergen> Allergens {get; init;}
     public DbSet<RecipeIngredient> RecipeIngredients {get; init;}
+    public DbSet<Author> Authors {get; init;}
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -19,5 +20,6 @@ public sealed class AppDbContext : DbContext
         builder.ApplyConfiguration(new IngredientConfiguration());
         builder.ApplyConfiguration(new AllergenConfiguration());
         builder.ApplyConfiguration(new RecipeIngredientsConfiguration());
+        builder.ApplyConfiguration(new AuthorConfiguration());
     }
 }

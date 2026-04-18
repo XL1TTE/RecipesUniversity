@@ -10,20 +10,21 @@ public record struct AllergenName(string Value)
 }
 public record Allergen
 {
-    internal Allergen(AllergenId id, AllergenName name) => (Id, Name) = (id, name);
+    internal Allergen(AllergenId id, AllergenName name, CreatorId creatorId) => (Id, Name, CreatorId) = (id, name, creatorId);
     private Allergen() { }
 
     public AllergenId Id {get;}
     public AllergenName Name {get; set;}
+    public CreatorId CreatorId {get; init;}
 }
 
 public static class AllergenExtensions
 {
     extension(Allergen ingredient)
     {
-        public static Allergen CreateNew(AllergenName name)
-            => new Allergen(new AllergenId(Guid.NewGuid().ToString()), name);
-        public static Allergen Restore(AllergenId id, AllergenName name)
-            => new Allergen(id, name);
+        public static Allergen CreateNew(AllergenName name, CreatorId creatorId)
+            => new Allergen(new AllergenId(Guid.NewGuid().ToString()), name, creatorId);
+        public static Allergen Restore(AllergenId id, AllergenName name, CreatorId creatorId)
+            => new Allergen(id, name, creatorId);
     }
 }

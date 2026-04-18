@@ -13,6 +13,7 @@ builder.Services.AddHttpContextAccessor();
 
 builder.IncludeFluentValidation();
 builder.IncludeAuthentication();
+
 builder.IncludePersistence(builder.Configuration.GetConnectionString("postgres-db") ?? throw new Exception("Unable to find connection string!"));
 
 builder.ConfigureWolverine();
@@ -23,6 +24,12 @@ builder.IncludeOpenApiDocumentation();
 var app = builder.Build();
 
 app.UseMiddleware<ExceptionToHttpErrorMiddleware>();
+
+app.UseAuthentication();
+app.UseAuthorization();
+
+app.UseMiddleware<UserIdentityMiddleware>();
+app.UseMiddleware<AuthorSyncMiddleware>();
 
 if (app.Environment.IsDevelopment())
 {
@@ -36,13 +43,11 @@ if (app.Environment.IsDevelopment())
     await app.IncludeDatabaseAsync<AppDbContext>();
 }
 
-app.UseAuthentication();
-app.UseAuthorization();
-
 app.IncludeRecipes();
 app.IncludeIngredients();
 app.IncludeAllergens();
 
 app.UseHttpsRedirection();
 app.Run();
+
 

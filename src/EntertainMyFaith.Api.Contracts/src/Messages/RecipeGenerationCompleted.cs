@@ -2,7 +2,9 @@ using Api.Contracts.Requests;
 
 namespace Api.Contracts.Messages;
 
-public record RecipeGenerationCompleted(string Json);
+public record RecipeGenerationCompleted(
+    string creatorId,
+    string Json);
 
 public record RecipeGenerationData
 {

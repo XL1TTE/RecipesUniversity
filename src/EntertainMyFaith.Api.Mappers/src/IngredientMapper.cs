@@ -8,8 +8,8 @@ namespace Api.Mappers;
 [UseStaticMapper(typeof(IngredientMembersMapper))]
 internal static partial class IngredientMapper
 {
-    internal static Ingredient ToDomain(this Contracts.TransferObjects.Ingredient source) 
-        => Ingredient.Restore(new IngredientId(source.Id), new IngredientName(source.IngredientName));
+    internal static Ingredient ToDomain(this Contracts.TransferObjects.Ingredient source)
+        => Ingredient.Restore(new IngredientId(source.Id), new IngredientName(source.IngredientName), new CreatorId(source.CreatorId));
 
     [MapProperty(nameof(Ingredient.Name), nameof(Contracts.TransferObjects.Ingredient.IngredientName))]
     internal static partial Contracts.TransferObjects.Ingredient ToTransferObject(this Ingredient source);
@@ -17,6 +17,7 @@ internal static partial class IngredientMapper
 
 
     [MapperIgnoreSource(nameof(Ingredient.Id))]
+    [MapperIgnoreSource(nameof(Ingredient.CreatorId))]
     [MapProperty(nameof(Ingredient.Name), nameof(Contracts.TransferObjects.IngredientPatch.IngredientName))]
     internal static partial Contracts.TransferObjects.IngredientPatch ToPatchObject(this Ingredient source);
     internal static partial IQueryable<Contracts.TransferObjects.IngredientPatch> ToPatchObject(this IQueryable<Ingredient> source);
